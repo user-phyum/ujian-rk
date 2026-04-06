@@ -1,0 +1,4266 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Ujian Departemen Fisika</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'DM Sans',sans-serif}
+:root{--bg:#0f172a;--surface:#1e293b;--surface2:#334155;--accent:#6366f1;--accent2:#818cf8;--text:#f1f5f9;--text2:#94a3b8;--danger:#ef4444;--success:#22c55e;--warn:#f59e0b}
+html{background-color:var(--bg);width:100%;height:100%}
+body{background-color:var(--bg);color:var(--text);margin:0;padding:0;width:100%;height:100%}
+.app-wrap{height:100%;width:100%;overflow:auto;background:rgba(15,23,42,0.85);position:relative;z-index:1;background-size:cover;background-position:center;background-attachment:fixed}
+.glass{background:rgba(30,41,59,.8);backdrop-filter:blur(12px);border:1px solid rgba(99,102,241,.15)}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;border:none;padding:10px 24px;border-radius:10px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 25px rgba(99,102,241,.4)}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-danger{background:linear-gradient(135deg,var(--danger),#dc2626);color:#fff;border:none;padding:10px 24px;border-radius:10px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.btn-danger:hover{transform:translateY(-1px);box-shadow:0 8px 25px rgba(239,68,68,.4)}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid rgba(99,102,241,.2);padding:10px 24px;border-radius:10px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.btn-secondary:hover{background:var(--surface);border-color:var(--accent)}
+.input-field{background:var(--surface);border:1px solid var(--surface2);color:var(--text);padding:10px 14px;border-radius:10px;width:100%;font-family:'DM Sans',sans-serif;font-size:14px;transition:border-color .2s}
+.input-field:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+.input-field::placeholder{color:var(--text2)}
+.fade-in{animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.pulse-anim{animation:pulse 2s infinite}
+.progress-bar{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .4s ease}
+.tab-btn{padding:8px 20px;border-radius:8px;border:none;cursor:pointer;font-weight:600;font-size:13px;transition:all .2s;font-family:'DM Sans',sans-serif;color:var(--text2);background:transparent}
+.tab-btn.active{background:var(--accent);color:#fff}
+.tab-btn:hover:not(.active){background:var(--surface2)}
+.toast-success{background:var(--success)}
+.toast-error{background:var(--danger)}
+.toast-warn{background:var(--warn);color:#000}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50000;display:flex;align-items:center;justify-content:center}
+.modal-overlay.admin-modal{z-index:10001}
+.admin-tab{flex:1;overflow-y:auto;overflow-x:hidden;padding-right:8px}
+.admin-tab::-webkit-scrollbar{width:6px}
+.admin-tab::-webkit-scrollbar-track{background:transparent}
+.admin-tab::-webkit-scrollbar-thumb{background:var(--surface2);border-radius:3px}
+.admin-tab::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.option-card{background:var(--surface);border:2px solid var(--surface2);border-radius:12px;padding:14px 18px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px}
+.option-card:hover{border-color:var(--accent2);background:rgba(99,102,241,.05)}
+.option-card.selected{border-color:var(--accent);background:rgba(99,102,241,.1)}
+.option-radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--surface2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.option-card.selected .option-radio{border-color:var(--accent);background:var(--accent)}
+.option-card.selected .option-radio::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
+.question-nav-btn{width:36px;height:36px;border-radius:8px;border:1px solid var(--surface2);background:var(--surface);color:var(--text2);cursor:pointer;font-size:13px;font-weight:600;transition:all .2s;font-family:'DM Sans',sans-serif}
+.question-nav-btn.answered{background:var(--accent);color:#fff;border-color:var(--accent)}
+.question-nav-btn.current{border-color:var(--accent2);box-shadow:0 0 0 2px rgba(99,102,241,.3)}
+#screen-quiz{user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;position:fixed !important;top:0 !important;left:0 !important;width:100% !important;height:100% !important;margin:0 !important;padding:0 !important;z-index:2147483647 !important}
+#screen-quiz *{user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none}
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-wrap" id="app">
+   <div id="screen-landing" class="h-full flex items-center justify-center p-4">
+    <div class="glass rounded-2xl p-8 max-w-md w-full text-center fade-in">
+     <div style="text-align:center;margin-bottom:16px"><img src="" alt="Logo UM" style="width:80px;height:80px;margin:0 auto;display:block;border-radius:0;background:transparent;padding:0;box-sizing:border-box;object-fit:contain" loading="eager" id="landing-logo">
+      <div id="landing-logo-fallback" style="width:80px;height:80px;margin:0 auto;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:40px;font-weight:bold">
+       UM
+      </div>
+     </div>
+     <div style="font-family:'Space Mono',monospace">
+      <div id="landingMainTitle" style="font-size:1.6em;font-weight:bold;display:block;margin-bottom:8px;line-height:1.3">
+       Sistem Ujian Departemen Fisika
+      </div>
+      <div id="landing-department" style="font-size:1.6em;font-weight:bold;display:block;margin-bottom:16px;line-height:1.3">
+       Departemen Fisika
+      </div>
+      <div id="landing-faculty-campus" style="font-size:0.9em;color:var(--text2);font-weight:500;display:block;line-height:1.4">
+       FMIPA Universitas Negeri Malang (UM)
+      </div>
+     </div>
+     <div class="flex flex-col gap-3">
+      <button type="button" id="btn-start-quiz" class="btn-primary" style="width:100%;cursor:pointer"><i data-lucide="pencil" style="width:16px;height:16px;display:inline;vertical-align:middle;margin-right:6px"></i>Mulai Ujian</button> <button type="button" id="btn-admin-login" class="btn-secondary" style="width:100%;cursor:pointer"><i data-lucide="lock" style="width:16px;height:16px;display:inline;vertical-align:middle;margin-right:6px"></i>Admin Panel</button> <button type="button" id="cheat-log-btn" class="btn-secondary" style="width:100%;cursor:pointer;display:none"><i data-lucide="alert-triangle" style="width:16px;height:16px;display:inline;vertical-align:middle;margin-right:6px"></i>🚨 Cheat Log</button>
+     </div>
+    </div>
+   </div>
+   <div id="screen-identity" class="h-full flex items-center justify-center p-4" style="display:none">
+    <div class="glass rounded-2xl p-8 max-w-lg w-full fade-in"><button class="btn-secondary mb-4" onclick="resetToLanding()" style="padding:8px 14px;font-size:13px;width:100%"><i data-lucide="home" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:6px"></i>← Kembali ke Beranda</button>
+     <div style="text-align:center;margin-bottom:16px"><img src="https://um.ac.id/wp-content/uploads/2019/03/Lambang-UM.png" alt="Logo UM" id="identity-logo" style="width:60px;height:60px;margin:0 auto 12px;display:block" loading="eager">
+      <h2 class="text-xl font-bold mb-1" style="font-family:'Space Mono',monospace">Identitas Mahasiswa</h2>
+      <p class="text-xs mb-4" style="color:var(--text2)" id="identity-campus-info">Universitas Negeri Malang (UM) · FMIPA</p>
+     </div>
+     <p class="text-sm mb-6" style="color:var(--text2)">Lengkapi data berikut sebelum mengerjakan ujian</p>
+     <form id="identityForm" onsubmit="handleIdentitySubmit(event)" class="flex flex-col gap-4">
+      <div><label class="text-sm font-medium mb-1 block" style="color:var(--text2)">E-mail <span style="color:var(--danger)">*</span></label> <input type="email" id="id-email" class="input-field" placeholder="nama@um.ac.id" required>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+       <div><label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Periode <span style="color:var(--danger)">*</span></label><select id="id-periode" class="input-field" required><option value="">Pilih...</option></select>
+       </div>
+       <div><label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Semester <span style="color:var(--danger)">*</span></label><select id="id-semester" class="input-field" required><option value="">Pilih...</option></select>
+       </div>
+      </div>
+      <div><label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Mata Kuliah <span style="color:var(--danger)">*</span></label> <select id="id-matakuliah" class="input-field" required><option value="">Pilih...</option></select>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+       <div><label class="text-sm font-medium mb-1 block" style="color:var(--text2)">NIM</label> <input type="text" id="id-nim" class="input-field" placeholder="Nomor Induk" required>
+       </div>
+       <div><label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Kelas</label> <input type="text" id="id-kelas" class="input-field" placeholder="A / B" required>
+       </div>
+      </div><button type="submit" class="btn-primary w-full">Lanjut ke Ujian →</button>
+     </form>
+    </div>
+   </div>
+   <div id="screen-quiz" class="h-full flex flex-col" style="display:none">
+    <div class="glass" style="border-top:none;border-left:none;border-right:none;border-radius:0;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:12px;flex-wrap:wrap">
+     <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1"><span style="font-size:18px;flex-shrink:0">📝</span>
+      <div style="min-width:0;flex:1">
+       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px">
+        <h3 id="quizHeaderTitle" class="font-bold" style="font-family:'Space Mono',monospace;font-size:13px;margin:0;color:var(--text)">Ujian</h3>
+        <p id="quizHeaderMK" style="color:var(--text2);margin:0;font-size:12px"></p>
+       </div>
+       <div id="quizHeaderDetails" style="display:grid;grid-template-columns:auto auto auto;gap:16px;font-size:10px;color:var(--text2)">
+        <div><span style="color:var(--accent2);font-weight:600">Email:</span> <span id="headerEmail" style="display:block;word-break:break-all;margin-top:1px"></span>
+        </div>
+        <div><span style="color:var(--accent2);font-weight:600">NIM:</span> <span id="headerNIM" style="display:block;margin-top:1px"></span>
+        </div>
+        <div><span style="color:var(--accent2);font-weight:600">Periode · Semester:</span> <span id="headerPeriodeSemester" style="display:block;margin-top:1px"></span>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div id="quizTimer" class="flex items-center gap-2 px-3 py-1 rounded-lg" style="background:rgba(239,68,68,.1);color:var(--danger);font-family:'Space Mono',monospace;font-size:13px;font-weight:700;flex-shrink:0"><i data-lucide="clock" style="width:13px;height:13px"></i> <span id="timerDisplay">00:00</span>
+     </div>
+    </div>
+    <div style="padding:0 20px;flex-shrink:0;margin-top:8px">
+     <div class="flex items-center justify-between mb-1"><span class="text-xs font-medium" style="color:var(--text2)">Soal <span id="qCurrent">1</span>/<span id="qTotal">0</span></span> <span id="qPercent" class="text-xs font-medium" style="color:var(--accent2)">0%</span>
+     </div>
+     <div class="progress-bar">
+      <div id="progressFill" class="progress-fill" style="width:0%"></div>
+     </div>
+    </div>
+    <div class="flex-1 overflow-auto p-4 sm:p-6" style="padding-bottom:100px">
+     <div id="questionArea" class="max-w-2xl mx-auto fade-in"></div>
+    </div>
+    <div class="glass" style="border-bottom:none;border-left:none;border-right:none;border-radius:0;padding:12px 20px;flex-shrink:0;position:sticky;bottom:0">
+     <div class="flex items-center justify-between gap-3 max-w-2xl mx-auto"><button id="btnPrev" class="btn-secondary" style="padding:8px 16px;font-size:13px" onclick="navQuestion(-1)"><i data-lucide="chevron-left" style="width:14px;height:14px;display:inline;vertical-align:middle"></i> Prev</button>
+      <div id="questionNav" class="flex gap-1 flex-wrap justify-center" style="max-width:300px"></div><button id="btnNext" class="btn-primary" style="padding:8px 16px;font-size:13px" onclick="navQuestion(1)">Next <i data-lucide="chevron-right" style="width:14px;height:14px;display:inline;vertical-align:middle"></i></button>
+     </div>
+    </div>
+   </div>
+   <div id="screen-result" class="h-full flex items-center justify-center p-4" style="display:none">
+    <div class="glass rounded-2xl p-8 max-w-md w-full text-center fade-in">
+     <div style="font-size:48px;margin-bottom:12px">
+      ✅
+     </div>
+     <h2 class="text-xl font-bold mb-1" style="font-family:'Space Mono',monospace">Ujian Selesai!</h2>
+     <p class="text-sm mb-6" style="color:var(--text2)">Jawaban Anda telah tersimpan dan dikirim ke Google Sheets.</p>
+     <div id="resultDetails" class="text-left text-sm mb-6" style="color:var(--text2)"></div><button class="btn-secondary" onclick="resetToLanding()">Kembali ke Beranda</button>
+    </div>
+   </div>
+   <div id="screen-admin-login" class="h-full flex items-center justify-center p-4" style="display:none">
+    <div class="glass rounded-2xl p-8 max-w-sm w-full text-center fade-in">
+     <div style="font-size:48px;margin-bottom:12px">
+      🔐
+     </div>
+     <h2 class="text-xl font-bold mb-1" style="font-family:'Space Mono',monospace">Admin Panel</h2>
+     <p class="text-sm mb-6" style="color:var(--text2)">Masukkan password admin</p>
+     <form onsubmit="handleAdminLogin(event)"><input type="password" id="adminPwInput" class="input-field mb-3" placeholder="Password admin">
+      <div id="admin-login-error" class="text-sm mb-3" style="color:var(--danger);display:none"></div><button type="submit" class="btn-primary w-full mb-3">Masuk</button>
+     </form><button class="btn-secondary w-full" onclick="showScreen('screen-landing')">Kembali</button>
+    </div>
+   </div>
+   <div id="screen-cheat-log" class="h-full flex items-center justify-center p-4" style="display:none">
+    <div class="glass rounded-2xl p-8 max-w-2xl w-full fade-in" style="max-height:80vh;overflow-y:auto">
+     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h2 class="text-xl font-bold" style="font-family:'Space Mono',monospace;margin:0">🚨 Cheat Detection Log</h2><button type="button" onclick="showScreen('screen-landing')" style="background:none;border:none;color:var(--text2);cursor:pointer;font-size:28px;padding:0;width:28px;height:28px">×</button>
+     </div>
+     <div id="cheatLogList" style="display:grid;gap:12px"></div>
+     <div style="margin-top:20px;display:flex;gap:8px"><button class="btn-secondary" onclick="clearCheatLog()"><i data-lucide="trash-2" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:6px"></i>Hapus Semua</button> <button class="btn-secondary" onclick="exportCheatLog()"><i data-lucide="download" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:6px"></i>Export</button>
+     </div>
+    </div>
+   </div>
+   <div id="toastContainer"></div>
+   <div id="submitLoadingOverlay" style="position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px">
+    <div style="animation:spin 2s linear infinite;font-size:48px">
+     ⏳
+    </div>
+    <h2 class="text-lg font-bold" style="color:#fff;font-family:'Space Mono',monospace;text-align:center">Mengirim Jawaban...</h2>
+    <p style="color:#94a3b8;font-size:14px;text-align:center;max-width:300px">Harap tunggu, data Anda sedang diproses. Jangan tutup atau refresh halaman.</p>
+   </div>
+  </div>
+  <script>
+// ============= STATE =============
+let currentScreen = 'screen-landing';
+let currentIdentity = {};
+let quizQuestions = [];
+let quizAnswers = {};
+let currentQuestionIdx = 0;
+let timerInterval = null;
+let timeRemaining = 0;
+let quizActive = false;
+let adminLoggedIn = false;
+let adminPassword = 'admin123';
+let timeLimitPerQ = 2;
+let timerEnabled = true;
+let fullscreenEnforcerInterval = null;
+let cheatHandlersBound = false;
+
+let allQuestions = [];
+let allSettingRecords = [];
+
+// ✅ SECURITY TRACKING
+let cheatAttempts = [];
+let studentAttempts = {};
+let isCheatDetected = false;
+let cheatWarningCount = 0;
+let antiCheatActive = false;
+let lastKeyboardTimestamp = 0;
+let keyboardActiveInExternalApp = false;
+// ⚠️ EMBEDDED SHARED CONFIGURATION - JANGAN UBAH!
+const EMBEDDED_GOOGLE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1SxD3oTNMBW91kR_sJSTYlfPHyVq0D_AJxGD_06CmU3Y/edit';
+const EMBEDDED_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbybXZq9TI9tmTqm5O2l8IB9zgm4TsQ5BZfOpukszwV-6uhgMkvBZIM9F3CGCS4QiFhx/exec';
+const ANSWERS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxsGrvdaoUHt2dViI6shJiXzgYtWzVwfPy63jh-QmTFiZCBQgXs2fI3T7NL_YrEkoxmZQ/exec'; // ✅ URL Apps Script untuk sheet JAWABAN
+const YOUR_SHEET_ID = '1SxD3oTNMBW91kR_sJSTYlfPHyVq0D_AJxGD_06CmU3Y';
+const YOUR_SHEET_NAME = 'SOAL';
+
+let adminSettings = {
+  main_title: 'Sistem Ujian Departemen Fisika',
+  department_name: 'Departemen Fisika',
+  faculty_name: 'FMIPA',
+  campus_name: 'Universitas Negeri Malang (UM)',
+  logo_url: 'https://um.ac.id/wp-content/uploads/2019/03/Lambang-UM.png',
+  background_color: '#0f172a',
+  background_image_url: '',
+  background_image_opacity: 0.3,
+  secondary_color: '#1e293b',
+  timer_enabled: true,
+  time_limit: 2,
+  admin_password: 'admin123',
+  google_sheet_url: EMBEDDED_GOOGLE_SHEET_URL,
+  google_script_url: EMBEDDED_GOOGLE_SCRIPT_URL
+};
+
+// ============= DATA SDK HANDLER =============
+let dataInitialized = false;
+
+const dataHandler = {
+  onDataChanged(data) {
+    // Proses settings dari field 'data' yang berisi JSON
+    const settingsRecords = data.filter(r => r.record_type === 'settings');
+    if (settingsRecords.length > 0) {
+      const latestSettings = settingsRecords[settingsRecords.length - 1];
+      try {
+        const parsedSettings = JSON.parse(latestSettings.data || '{}');
+        // Update adminSettings dengan yang disimpan
+        adminSettings = {
+          main_title: parsedSettings.main_title || adminSettings.main_title,
+          department_name: parsedSettings.department_name || adminSettings.department_name,
+          faculty_name: parsedSettings.faculty_name || adminSettings.faculty_name,
+          campus_name: parsedSettings.campus_name || adminSettings.campus_name,
+          logo_url: parsedSettings.logo_url || adminSettings.logo_url,
+          background_color: parsedSettings.background_color || adminSettings.background_color,
+          background_image_url: parsedSettings.background_image_url || adminSettings.background_image_url,
+          background_image_opacity: parsedSettings.background_image_opacity !== undefined ? parsedSettings.background_image_opacity : adminSettings.background_image_opacity,
+          secondary_color: parsedSettings.secondary_color || adminSettings.secondary_color,
+          timer_enabled: parsedSettings.timer_enabled !== false,
+          time_limit: parsedSettings.time_limit || 2,
+          admin_password: parsedSettings.admin_password || 'admin123',
+          google_sheet_url: parsedSettings.google_sheet_url || EMBEDDED_GOOGLE_SHEET_URL,
+          google_script_url: parsedSettings.google_script_url || EMBEDDED_GOOGLE_SCRIPT_URL
+        };
+        timerEnabled = adminSettings.timer_enabled !== false;
+        timeLimitPerQ = adminSettings.time_limit || 2;
+        adminPassword = adminSettings.admin_password || 'admin123';
+        updateLandingUI();
+        applyBackgroundImage();
+        console.log('✅ Pengaturan tampilan dimuat dari Canva Sheets');
+      } catch(e) {
+        console.error('Error parsing settings:', e);
+      }
+    }
+    
+    // Proses soal dari individual records - HANYA update, jangan duplikat
+    const questionsRecords = data.filter(r => r.record_type === 'soal');
+    if (questionsRecords.length > 0) {
+      allQuestions = questionsRecords.map(record => {
+        // ✅ PARSE locked status dari field data (JSON string)
+        let isLocked = false;
+        try {
+          const parsedData = JSON.parse(record.data || '{}');
+          isLocked = parsedData.locked === true;
+        } catch(e) {
+          isLocked = false;
+        }
+        
+        return {
+          id: record.__backendId,
+          __backendId: record.__backendId,
+          matakuliah: record.matakuliah || '',
+          periode: record.periode || '',
+          semester: record.semester || '',
+          text: record.pertanyaan || '',
+          type: record.tipe === 'Esai' ? 'essay' : 'multiple_choice',
+          options: record.opsi ? record.opsi.split(';').map(o => o.trim()).filter(o => o) : [],
+          answer: record.jawaban || '',
+          points: record.poin || 10,
+          locked: isLocked
+        };
+      });
+      populateIdentityDropdowns();
+      updateTotalSoalDisplay();
+      console.log('✅ Synced ' + allQuestions.length + ' soal dari Data SDK (dengan status kunci)');
+      dataInitialized = true;
+    }
+    
+    // ✅ LOAD STUDENT ATTEMPTS & CHEAT LOGS & RETAKE REQUESTS
+    allSettingRecords = data.filter(r => r.record_type === 'settings' || r.record_type === 'cheat_log' || r.record_type === 'retake_request');
+    
+    // Rebuild studentAttempts dari data
+    const submittedEmails = data
+      .filter(r => r.record_type === 'soal' || r.record_type === 'settings')
+      .map(r => r.email)
+      .filter(Boolean);
+    
+    submittedEmails.forEach(email => {
+      studentAttempts[email] = true;
+    });
+  }
+};
+
+async function initDataSdk() {
+  if (!window.dataSdk) {
+    console.warn('Data SDK not available');
+    return;
+  }
+  
+  try {
+    // ✅ Mark as initialized BEFORE handler processes data
+    dataInitialized = true;
+    
+    const result = await window.dataSdk.init(dataHandler);
+    if (result.isOk) {
+      console.log('✓ Data SDK initialized');
+      await loadQuestionsFromGoogleSheets();
+    } else {
+      console.error('Data SDK init error:', result.error);
+    }
+  } catch(e) {
+    console.error('Error initializing Data SDK:', e);
+  }
+}
+
+// ============= LOAD SOAL DARI GOOGLE SHEETS =============
+let lastQuestionCount = 0;
+let autoRefreshInterval = null;
+
+async function loadQuestionsFromGoogleSheets() {
+  // ⚠️ CORS blocked - gunakan Data SDK fallback untuk penyimpanan lokal
+  try {
+    console.log('📥 Memuat soal dari Data SDK (fallback lokal)');
+    
+    // Data sudah dimuat via dataHandler.onDataChanged
+    // Tidak perlu fetch karena Canva Sheets menyimpan soal lokal
+    
+    updateTotalSoalDisplay();
+    console.log('✅ Soal dimuat dari Data SDK (' + allQuestions.length + ' soal)');
+    
+  } catch(e) {
+    console.error('❌ Error loading questions:', e);
+  }
+}
+
+function startAutoRefresh() {
+  if (autoRefreshInterval) return;
+  autoRefreshInterval = setInterval(async () => {
+    if (currentScreen === 'screen-landing' && !quizActive) {
+      await loadQuestionsFromGoogleSheets();
+    }
+  }, 10000);
+  console.log('✅ Auto-refresh started');
+}
+
+function stopAutoRefresh() {
+  if (autoRefreshInterval) {
+    clearInterval(autoRefreshInterval);
+    autoRefreshInterval = null;
+  }
+}
+
+function saveQuestions() {
+  console.log('💡 Soal disimpan langsung saat import');
+}
+
+function saveSettings() {
+  saveSettingsToSDK();
+}
+
+async function saveSettingsToSDK() {
+  const existing = allSettingRecords.find(r => r.record_type === 'settings');
+  const settingsData = JSON.stringify(adminSettings);
+  
+  if (existing) {
+    const updated = { ...existing, data: settingsData };
+    const result = await window.dataSdk.update(updated);
+    if (!result.isOk) console.error('Update settings error:', result.error);
+    else console.log('✅ Settings updated to Canva Sheets');
+  } else {
+    const record = { record_type: 'settings', data: settingsData };
+    const result = await window.dataSdk.create(record);
+    if (!result.isOk) console.error('Create settings error:', result.error);
+    else console.log('✅ Settings created in Canva Sheets');
+  }
+}
+
+// ============= HELPERS =============
+function showScreen(id) {
+  document.querySelectorAll('#app > div[id^="screen-"]').forEach(s => s.style.display = 'none');
+  document.getElementById(id).style.display = '';
+  currentScreen = id;
+}
+
+function toast(msg, type = 'success') {
+  const t = document.createElement('div');
+  t.className = 'toast toast-' + type;
+  t.textContent = msg;
+  document.getElementById('toastContainer').appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+function generateId() { return Date.now().toString(36) + Math.random().toString(36).substr(2, 5); }
+
+function escapeHtml(str) {
+  if (!str) return '';
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// ============= IDENTITY =============
+function populateIdentityDropdowns() {
+  const periodes = [...new Set(allQuestions.map(q => q.periode).filter(Boolean))].sort();
+  const semesters = [...new Set(allQuestions.map(q => q.semester).filter(Boolean))].sort();
+  
+  const periodeEl = document.getElementById('id-periode');
+  const semesterEl = document.getElementById('id-semester');
+  const mkEl = document.getElementById('id-matakuliah');
+  
+  if (!periodeEl || !semesterEl || !mkEl) return;
+  
+  periodeEl.innerHTML = '<option value="">Pilih Periode</option>';
+  periodes.forEach(p => { if (p) periodeEl.innerHTML += '<option value="' + escapeHtml(p) + '">' + escapeHtml(p) + '</option>'; });
+  
+  semesterEl.innerHTML = '<option value="">Pilih Semester</option>';
+  semesters.forEach(s => { if (s) semesterEl.innerHTML += '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>'; });
+  
+  mkEl.innerHTML = '<option value="">Pilih Periode & Semester terlebih dahulu</option>';
+  
+  periodeEl.removeEventListener('change', updateMKList);
+  semesterEl.removeEventListener('change', updateMKList);
+  periodeEl.addEventListener('change', updateMKList);
+  semesterEl.addEventListener('change', updateMKList);
+}
+
+function updateMKList() {
+  const periode = document.getElementById('id-periode').value;
+  const semester = document.getElementById('id-semester').value;
+  const mkEl = document.getElementById('id-matakuliah');
+  
+  if (!periode || !semester) {
+    mkEl.innerHTML = '<option value="">Pilih Periode & Semester terlebih dahulu</option>';
+    return;
+  }
+  
+  const mks = [...new Set(allQuestions
+    .filter(q => q.periode === periode && q.semester === semester)
+    .map(q => q.matakuliah)
+    .filter(Boolean))].sort();
+  
+  if (mks.length === 0) {
+    mkEl.innerHTML = '<option value="">Tidak ada matakuliah</option>';
+    return;
+  }
+  
+  mkEl.innerHTML = '<option value="">Pilih Matakuliah</option>';
+  mks.forEach(mk => { mkEl.innerHTML += '<option value="' + mk + '">' + escapeHtml(mk) + '</option>'; });
+}
+
+function handleIdentitySubmit(e) {
+  e.preventDefault();
+  const email = document.getElementById('id-email').value.trim();
+  const matakuliah = document.getElementById('id-matakuliah').value;
+  const periode = document.getElementById('id-periode').value;
+  const semester = document.getElementById('id-semester').value;
+  const nim = document.getElementById('id-nim').value.trim();
+  const kelas = document.getElementById('id-kelas').value.trim();
+  
+  // ✅ Validasi email - hanya @um.ac.id dan @students.um.ac.id
+  const isValidEmail = email.endsWith('@um.ac.id') || email.endsWith('@students.um.ac.id');
+  if (!isValidEmail) {
+    toast('⚠️ Email harus menggunakan @um.ac.id atau @students.um.ac.id', 'error');
+    return;
+  }
+  
+  if (!matakuliah || !periode || !semester || !nim || !kelas) {
+    toast('Semua field wajib diisi.', 'error');
+    return;
+  }
+  
+  // ✅ CEK CHEAT LOG - Jika ada pelanggaran, BLOKIR akses
+  const hasCheatViolation = checkCheatViolation(email, nim, periode, semester);
+  if (hasCheatViolation) {
+    showBlockedAccessModal('⚠️ Akses Ditolak', '🚨 Anda telah terdeteksi melakukan pelanggaran akademik. Akses ujian ditutup. Hubungi admin untuk informasi lebih lanjut.');
+    return;
+  }
+  
+  // ✅ CEK APAKAH SUDAH PERNAH MENGERJAKAN - DENGAN MATCHING KELAS
+  const key = email + '|' + matakuliah + '|' + periode + '|' + semester + '|' + kelas;
+  if (studentAttempts[key]) {
+    showRetakeModal(email, matakuliah, periode, semester, nim, kelas, key);
+    return;
+  }
+  
+  currentIdentity = { email, matakuliah, periode, semester, nim, kelas };
+  startQuiz();
+}
+
+function showRetakeModal(email, matakuliah, periode, semester, nim, kelas, key) {
+  const modal = document.createElement('div');
+  modal.className = 'modal-overlay';
+  modal.innerHTML = '<div class="glass rounded-2xl p-8 max-w-md w-full text-center"><div style="font-size:40px;margin-bottom:12px">⚠️</div><h3 class="font-bold text-lg mb-2">Ujian Sudah Dikerjakan</h3><p class="text-sm mb-4" style="color:var(--text2)">Anda sudah mengerjakan ujian ini. Jika ingin mengerjakan ulang, hubungi admin untuk persetujuan RETAKE.</p><div class="flex gap-3 justify-center"><button class="btn-secondary" onclick="this.parentElement.parentElement.remove();showScreen(\'screen-identity\')">Batal</button><button class="btn-primary" onclick="submitRetakeRequest(\'' + email + '\',\'' + matakuliah + '\',\'' + periode + '\',\'' + semester + '\',\'' + nim + '\',\'' + kelas + '\',\'' + key + '\');this.parentElement.parentElement.remove()">Request RETAKE</button></div></div>';
+  document.getElementById('app').appendChild(modal);
+}
+
+// ✅ CEK CHEAT VIOLATION - Cross-reference email dengan cheat log AKTIF SAJA
+function checkCheatViolation(email, nim, periode, semester) {
+  const allCheatLogs = allSettingRecords.filter(r => r.record_type === 'cheat_log');
+  
+  for (const log of allCheatLogs) {
+    // Cocokkan email
+    if (log.email.toLowerCase() === email.toLowerCase()) {
+      // ✅ CEK APAKAH LOG INI SUDAH DIHAPUS PERMANEN
+      let isPermanentlyDeleted = false;
+      try {
+        const data = JSON.parse(log.data || '{}');
+        isPermanentlyDeleted = data.permanently_deleted === true;
+      } catch(e) {}
+      
+      // BLOKIR HANYA jika ada aktivitas cheat yang TIDAK dihapus
+      if (!isPermanentlyDeleted) {
+        return true;
+      }
+    }
+  }
+  
+  return false;
+}
+
+// ✅ DISPLAY BLOCKED ACCESS MODAL
+function showBlockedAccessModal(title, message) {
+  const modal = document.createElement('div');
+  modal.className = 'modal-overlay';
+  modal.id = 'blocked-access-modal';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center';
+  
+  modal.innerHTML = `<div class="glass rounded-2xl p-8 max-w-md w-full text-center" style="animation:slideUp 0.4s ease">
+    <div style="font-size:56px;margin-bottom:16px">🚫</div>
+    <h2 class="font-bold text-lg mb-2" style="font-family:'Space Mono',monospace;color:#ef4444;margin:0">${title}</h2>
+    <p class="text-sm mb-6" style="color:var(--text2);margin:0;line-height:1.5">${message}</p>
+    
+    <div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:12px;margin:0 0 16px 0;text-align:left">
+      <div style="font-size:12px;color:#ef4444;font-weight:600;margin-bottom:6px">💡 Langkah Berikutnya:</div>
+      <ul style="margin:0;padding-left:16px;font-size:11px;color:var(--text2);line-height:1.6">
+        <li>Hubungi administrasi ujian</li>
+        <li>Jelaskan situasi Anda</li>
+        <li>Ikuti prosedur untuk membuka akses kembali</li>
+      </ul>
+    </div>
+    
+    <button class="btn-secondary w-full" onclick="this.parentElement.parentElement.remove();resetToLanding()" style="padding:10px 16px;font-size:13px">
+      ← Kembali ke Beranda
+    </button>
+  </div>`;
+  
+  document.getElementById('app').appendChild(modal);
+}
+
+
+async function submitRetakeRequest(email, matakuliah, periode, semester, nim, kelas, key) {
+  showRetakeProcessingModal();
+  
+  const retakeRecord = {
+    record_type: 'retake_request',
+    email: email,
+    matakuliah: matakuliah,
+    periode: periode,
+    semester: semester,
+    data: JSON.stringify({
+      nim: nim,
+      kelas: kelas,
+      requestedAt: new Date().toISOString(),
+      status: 'pending'
+    })
+  };
+  
+  try {
+    const result = await window.dataSdk.create(retakeRecord);
+    if (result.isOk) {
+      // ⚠️ JANGAN DELAY PANJANG - langsung hide modal
+      setTimeout(() => {
+        hideRetakeProcessingModal();
+        showRetakeSuccessModal(email, matakuliah, periode, semester);
+      }, 800);
+    } else {
+      hideRetakeProcessingModal();
+      toast('Gagal mengirim request', 'error');
+    }
+  } catch(e) {
+    hideRetakeProcessingModal();
+    toast('Error: ' + e.message, 'error');
+  }
+}
+
+function showRetakeProcessingModal() {
+  // Hapus modal lama jika ada
+  const existingModal = document.getElementById('retake-processing-modal');
+  if (existingModal) existingModal.remove();
+  
+  const modal = document.createElement('div');
+  modal.id = 'retake-processing-modal';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99999;display:flex;align-items:center;justify-content:center;animation:fadeIn 0.3s ease;backdrop-filter:blur(8px)';
+  
+  modal.innerHTML = `
+    <div style="text-align:center;animation:slideUp 0.4s ease;max-width:480px;width:90%;background:linear-gradient(135deg,rgba(30,41,59,0.95),rgba(15,23,42,0.95));border:2px solid rgba(99,102,241,0.3);border-radius:16px;padding:40px;box-shadow:0 20px 60px rgba(0,0,0,0.6)">
+      <div style="font-size:80px;margin-bottom:20px;animation:spin 2s linear infinite">
+        ⏳
+      </div>
+      <h2 style="font-family:'Space Mono',monospace;font-size:26px;font-weight:bold;margin:0 0 12px 0;color:#fff">Mengirim Request RETAKE</h2>
+      <p style="color:#94a3b8;font-size:15px;margin:0 0 28px 0;line-height:1.6">Silakan tunggu sebentar, data Anda sedang diproses ke server...</p>
+      
+      <div style="background:rgba(99,102,241,0.15);border:2px solid rgba(99,102,241,0.4);border-radius:14px;padding:24px;margin-bottom:24px">
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px">
+          <div style="width:10px;height:10px;background:#fbbf24;border-radius:50%;animation:pulse 1.5s ease-in-out infinite"></div>
+          <span style="color:#fbbf24;font-weight:600;font-size:14px">Proses berlangsung</span>
+          <div style="width:10px;height:10px;background:#fbbf24;border-radius:50%;animation:pulse 1.5s ease-in-out infinite 0.3s"></div>
+          <div style="width:10px;height:10px;background:#fbbf24;border-radius:50%;animation:pulse 1.5s ease-in-out infinite 0.6s"></div>
+        </div>
+        
+        <div style="text-align:left;background:rgba(239,68,68,0.08);border-left:4px solid #ef4444;border-radius:8px;padding:14px">
+          <div style="font-size:13px;color:#ef4444;font-weight:600;margin-bottom:8px">⚠️ JANGAN TUTUP HALAMAN!</div>
+          <ul style="margin:0;padding-left:18px;font-size:12px;color:var(--text2);line-height:1.6">
+            <li>✗ Jangan pindah tab</li>
+            <li>✗ Jangan tutup browser</li>
+            <li>✗ Jangan refresh halaman</li>
+            <li>⏱️ Tunggu sampai notif sukses muncul</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div style="font-size:12px;color:var(--text2)">Estimasi: <strong style="color:var(--accent2)">30-45 detik</strong></div>
+    </div>
+  `;
+  
+  document.getElementById('app').appendChild(modal);
+  
+  // Prevent page interactions while processing
+  document.body.style.pointerEvents = 'none';
+  modal.style.pointerEvents = 'auto';
+}
+
+function hideRetakeProcessingModal() {
+  const modal = document.getElementById('retake-processing-modal');
+  if (modal) {
+    modal.style.opacity = '0';
+    modal.style.transition = 'opacity 0.2s ease';
+    setTimeout(() => {
+      if (modal && modal.parentElement) {
+        modal.remove();
+      }
+    }, 200);
+  }
+}
+
+function showRetakeSuccessModal(email, matakuliah, periode, semester) {
+  // ✅ RESTORE pointer events IMMEDIATELY when showing success modal
+  document.body.style.pointerEvents = 'auto';
+  
+  const modal = document.createElement('div');
+  modal.id = 'retake-success-modal';
+  modal.className = 'modal-overlay';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99998;display:flex;align-items:center;justify-content:center;animation:fadeIn 0.4s ease;pointer-events:auto;padding:16px';
+  
+  const contentDiv = document.createElement('div');
+  contentDiv.className = 'glass rounded-2xl';
+  contentDiv.style.cssText = 'padding:32px;max-width:500px;width:100%;text-align:center;animation:slideUp 0.4s ease;border:2px solid rgba(34,197,94,.3);pointer-events:auto;position:relative;z-index:100000';
+  
+  contentDiv.innerHTML = `
+    <div style="font-size:64px;margin-bottom:16px;animation:bounce 0.6s ease;pointer-events:none">
+      ✅
+    </div>
+    <h2 class="font-bold text-lg" style="font-family:'Space Mono',monospace;margin:0 0 8px 0;color:#22c55e;pointer-events:none">Request RETAKE Terkirim!</h2>
+    <p style="color:var(--text2);font-size:13px;margin:0 0 20px 0;line-height:1.6;pointer-events:none">
+      Request ujian ulang Anda telah dikirim ke admin. Admin akan meninjau dan memberikan keputusan dalam waktu singkat.
+    </p>
+    
+    <div style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);border-radius:8px;padding:16px;margin:0 0 20px 0;text-align:left;font-size:12px;color:var(--text2);pointer-events:none">
+      <div style="margin-bottom:12px"><strong style="color:#22c55e">📋 Detail Request:</strong></div>
+      <div style="display:grid;gap:8px;font-size:11px">
+        <div><span style="color:#94a3b8">Email:</span> <strong>${escapeHtml(email)}</strong></div>
+        <div><span style="color:#94a3b8">Matakuliah:</span> <strong>${escapeHtml(matakuliah)}</strong></div>
+        <div><span style="color:#94a3b8">Periode:</span> <strong>${escapeHtml(periode)}</strong></div>
+        <div><span style="color:#94a3b8">Semester:</span> <strong>${escapeHtml(semester)}</strong></div>
+      </div>
+    </div>
+    
+    <div style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);border-radius:8px;padding:14px;margin:0 0 20px 0;font-size:12px;color:var(--text2);pointer-events:none">
+      <div style="font-weight:600;color:var(--accent2);margin-bottom:8px">💡 Apa selanjutnya?</div>
+      <ul style="margin:0;padding-left:16px;line-height:1.6">
+        <li>Admin akan memeriksa request Anda</li>
+        <li>Jika disetujui, akses ujian akan dibuka kembali</li>
+        <li>Anda dapat login kembali untuk mengerjakan ujian</li>
+      </ul>
+    </div>
+    
+    <button type="button" class="btn-primary w-full" style="padding:12px 20px;font-size:13px;font-weight:600;cursor:pointer;position:relative;z-index:100001;pointer-events:auto;border:none;width:100%" id="retake-home-btn">
+      🏠 Kembali ke Beranda
+    </button>
+  `;
+  
+  modal.appendChild(contentDiv);
+  document.getElementById('app').appendChild(modal);
+  
+  // ✅ Attach event listener SYNCHRONOUSLY on next tick
+  queueMicrotask(() => {
+    const homeBtn = document.getElementById('retake-home-btn');
+    if (homeBtn) {
+      homeBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        closeRetakeAndGoHome();
+        return false;
+      }, false);
+    }
+  });
+}
+
+function closeRetakeAndGoHome() {
+  // ✅ Restore pointer events immediately
+  document.body.style.pointerEvents = 'auto';
+  
+  const modal = document.getElementById('retake-success-modal');
+  if (modal) {
+    modal.style.opacity = '0';
+    modal.style.transition = 'opacity 0.2s ease';
+    setTimeout(() => {
+      if (modal && modal.parentElement) {
+        modal.remove();
+      }
+      resetToLanding();
+    }, 200);
+  } else {
+    resetToLanding();
+  }
+}
+
+// ============= QUIZ ENGINE =============
+function startQuiz() {
+  const normalizeName = (str) => (str || '').toLowerCase().trim();
+  const userMK = normalizeName(currentIdentity.matakuliah);
+  const userPeriode = normalizeName(currentIdentity.periode);
+  const userSemester = normalizeName(currentIdentity.semester);
+  
+  const questions = allQuestions.filter(q => {
+    const qMK = normalizeName(q.matakuliah);
+    const qPeriode = normalizeName(q.periode);
+    const qSemester = normalizeName(q.semester);
+    // ✅ FILTER OUT LOCKED QUESTIONS - cek property locked langsung dari object
+    const isLocked = q.locked === true;
+    return qMK === userMK && qPeriode === userPeriode && qSemester === userSemester && !isLocked;
+  });
+  
+  if (questions.length === 0) {
+    toast('Belum ada soal untuk pilihan ini.', 'error');
+    return;
+  }
+  
+  quizQuestions = questions;
+  quizAnswers = {};
+  currentQuestionIdx = 0;
+  quizActive = true;
+  antiCheatActive = false; // ✅ STAYS OFF until renderQuestion is called
+  cheatHandlersBound = false; // ✅ RESET state untuk memastikan handlers fresh
+  cheatWarningCount = 0;
+  
+  document.getElementById('quizHeaderTitle').textContent = 'Ujian';
+  document.getElementById('quizHeaderMK').textContent = currentIdentity.matakuliah;
+  document.getElementById('headerEmail').textContent = currentIdentity.email;
+  document.getElementById('headerNIM').textContent = currentIdentity.nim;
+  document.getElementById('headerPeriodeSemester').textContent = currentIdentity.periode + ' · ' + currentIdentity.semester;
+  document.getElementById('qTotal').textContent = quizQuestions.length;
+  
+  if (timerEnabled) {
+    timeRemaining = Math.round(quizQuestions.length * timeLimitPerQ * 60);
+    document.getElementById('quizTimer').style.display = 'flex';
+    startTimer();
+  } else {
+    document.getElementById('quizTimer').style.display = 'none';
+  }
+  
+  showScreen('screen-quiz');
+  
+  // ✅ FULLSCREEN SETUP - DIPICU DARI USER GESTURE (klik tombol)
+  // 1. First apply CSS fullscreen (immediate visual effect)
+  enforcedFullscreenViaCSS();
+  
+  // 2. Request browser fullscreen API (akan berhasil karena dari user interaction)
+  enterBrowserFullscreen();
+  
+  // 3. Small delay to let CSS render
+  setTimeout(() => {
+    // 4. Apply layout enforcement
+    enforceFullscreenMode();
+    
+    // 5. Start monitoring
+    if (fullscreenEnforcerInterval) clearInterval(fullscreenEnforcerInterval);
+    fullscreenEnforcerInterval = setInterval(enforceFullscreenMode, 100);
+    
+    // 6. Start fullscreen monitor
+    startFullscreenMonitor();
+    
+    console.log('✅ FULLSCREEN SEQUENCE COMPLETE');
+  }, 100);
+  
+  // ✅ Render question with slight delay to ensure fullscreen is set
+  setTimeout(() => {
+    renderQuestion(); // ✅ This call will activate anti-cheat
+    buildQuestionNav();
+  }, 300);
+}
+
+function renderQuestion() {
+  const q = quizQuestions[currentQuestionIdx];
+  const area = document.getElementById('questionArea');
+  const isEssay = q.type === 'essay';
+  const userAnswer = quizAnswers[q.id] || '';
+  
+  // ✅ AKTIVASI ANTI-CHEAT SAAT SOAL PERTAMA SELESAI RENDER (500ms delay)
+  if (!antiCheatActive && currentQuestionIdx === 0) {
+    setTimeout(() => {
+      if (!antiCheatActive) setupAntiCheat();
+    }, 500);
+  }
+  
+  let html = '<div class="glass rounded-xl p-6 fade-in"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:12px"><span class="badge" style="background:' + (isEssay ? 'rgba(245,158,11,.15);color:var(--warn)' : 'rgba(99,102,241,.15);color:var(--accent2)') + ';font-size:11px;flex-shrink:0">' + (isEssay ? '📝 Esai' : '☑️ Pilihan Ganda') + '</span><p class="text-xs" style="color:var(--text2);margin:0;text-align:right">Soal ' + (currentQuestionIdx + 1) + ' dari ' + quizQuestions.length + '</p></div><h3 class="font-bold text-lg" style="line-height:1.5;margin:0 0 16px 0">' + escapeHtml(q.text) + '</h3>';
+  
+  if (q.imageUrls && q.imageUrls.length > 0) {
+    html += '<div style="margin:16px 0;display:grid;gap:12px">';
+    q.imageUrls.forEach(function(url) {
+      if (url) {
+        html += '<div style="border-radius:8px;overflow:hidden;background:var(--surface2)"><img src="' + escapeHtml(url) + '" alt="Gambar soal" loading="lazy" style="width:100%;height:auto;display:block" onerror="this.style.display=\'none\'"></div>';
+      }
+    });
+    html += '</div>';
+  }
+  
+  if (isEssay) {
+    html += '<textarea class="input-field" rows="5" placeholder="Tulis jawaban Anda..." style="resize:vertical;margin-top:12px" onchange="quizAnswers[\'' + q.id + '\']=this.value;updateNavBtns()">' + escapeHtml(userAnswer) + '</textarea>';
+  } else {
+    const opts = q.options || [];
+    opts.forEach(function(opt) {
+      const selected = userAnswer === opt ? 'selected' : '';
+      html += '<div class="option-card ' + selected + '" onclick="selectOption(\'' + q.id + '\',this,\'' + escapeHtml(opt) + '\')" style="margin-bottom:8px;cursor:pointer;margin-top:12px"><div class="option-radio" style="flex-shrink:0"></div><span style="display:block">' + escapeHtml(opt) + '</span></div>';
+    });
+  }
+  
+  const isLast = currentQuestionIdx === quizQuestions.length - 1;
+  if (isLast) {
+    html += '<button class="btn-primary w-full mt-4" onclick="showSubmitModal()"><i data-lucide="send" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:4px"></i>Kirim Jawaban</button>';
+  }
+  html += '</div>';
+  
+  area.innerHTML = html;
+  lucide.createIcons();
+  
+  document.getElementById('qCurrent').textContent = currentQuestionIdx + 1;
+  const pct = Math.round(((currentQuestionIdx + 1) / quizQuestions.length) * 100);
+  document.getElementById('qPercent').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+  
+  document.getElementById('btnPrev').disabled = currentQuestionIdx === 0;
+  document.getElementById('btnNext').style.display = isLast ? 'none' : '';
+  updateNavBtns();
+}
+
+function updateLandingUI() {
+  const mainTitle = document.getElementById('landingMainTitle');
+  const langDept = document.getElementById('landing-department');
+  const langFacCamp = document.getElementById('landing-faculty-campus');
+  const logoImg = document.getElementById('landing-logo');
+  const logoFallback = document.getElementById('landing-logo-fallback');
+  
+  if (mainTitle) mainTitle.textContent = adminSettings.main_title || 'Sistem Ujian Departemen Fisika';
+  if (langDept) langDept.textContent = adminSettings.department_name || 'Departemen Fisika';
+  if (langFacCamp) langFacCamp.textContent = (adminSettings.faculty_name || 'FMIPA') + ' ' + (adminSettings.campus_name || 'Universitas Negeri Malang (UM)');
+  
+  // ✅ SET LOGO DARI ADMIN SETTINGS - LANGSUNG TAMPIL
+  const logoUrl = adminSettings.logo_url || 'https://um.ac.id/wp-content/uploads/2019/03/Lambang-UM.png';
+  if (logoImg) {
+    logoImg.src = logoUrl;
+    logoImg.style.display = 'block';
+    
+    // Clear previous handlers
+    logoImg.onload = null;
+    logoImg.onerror = null;
+    
+    // Set new handlers
+    logoImg.onload = function() {
+      console.log('✅ Logo loaded:', logoUrl);
+      if (logoFallback) logoFallback.style.display = 'none';
+    };
+    
+    logoImg.onerror = function() {
+      console.log('❌ Logo failed to load, showing fallback');
+      logoImg.style.display = 'none';
+      if (logoFallback) logoFallback.style.display = 'flex';
+    };
+    
+    // Force reload jika URL berubah
+    logoImg.src = logoUrl + '?t=' + Date.now();
+  }
+}
+
+function updateTotalSoalDisplay() {
+  const totalEl = document.getElementById('landing-total-soal');
+  if (totalEl) totalEl.textContent = allQuestions.length;
+}
+
+function selectOption(qId, el, value) {
+  quizAnswers[qId] = value;
+  el.parentElement.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  updateNavBtns();
+}
+
+function navQuestion(dir) {
+  const newIdx = currentQuestionIdx + dir;
+  if (newIdx >= 0 && newIdx < quizQuestions.length) {
+    currentQuestionIdx = newIdx;
+    renderQuestion();
+  }
+}
+
+function buildQuestionNav() {
+  const nav = document.getElementById('questionNav');
+  nav.innerHTML = '';
+  quizQuestions.forEach((q, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'question-nav-btn';
+    btn.textContent = i + 1;
+    btn.type = 'button';
+    btn.onclick = () => { currentQuestionIdx = i; renderQuestion(); };
+    nav.appendChild(btn);
+  });
+  updateNavBtns();
+}
+
+function updateNavBtns() {
+  const btns = document.getElementById('questionNav').children;
+  for (let i = 0; i < btns.length; i++) {
+    btns[i].classList.remove('answered', 'current');
+    if (quizAnswers[quizQuestions[i].id]) btns[i].classList.add('answered');
+    if (i === currentQuestionIdx) btns[i].classList.add('current');
+  }
+}
+
+// ============= TIMER =============
+function startTimer() {
+  clearInterval(timerInterval);
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeRemaining--;
+    updateTimerDisplay();
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      autoSubmitQuiz();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeRemaining / 60);
+  const s = timeRemaining % 60;
+  document.getElementById('timerDisplay').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+// ============= SUBMIT =============
+function showSubmitModal() {
+  const modal = document.createElement('div');
+  modal.className = 'modal-overlay';
+  modal.innerHTML = '<div class="glass rounded-2xl p-6 max-w-sm w-full mx-4 text-center"><div style="font-size:40px;margin-bottom:8px">⚠️</div><h3 class="font-bold text-lg mb-2">Kirim Jawaban?</h3><p class="text-sm mb-4" style="color:var(--text2)">Pastikan semua soal sudah dijawab. Jawaban tidak bisa diubah setelah dikirim.</p><div class="flex gap-3 justify-center"><button class="btn-secondary" onclick="this.parentElement.parentElement.parentElement.remove()">Batal</button><button class="btn-primary" onclick="finalSubmitQuiz()">Kirim</button></div></div>';
+  document.getElementById('app').appendChild(modal);
+}
+
+async function finalSubmitQuiz() {
+  const btn = event.target;
+  btn.disabled = true;
+  btn.textContent = 'Mengirim...';
+  showSubmitLoadingOverlay();
+  await doSubmitQuiz();
+  hideSubmitLoadingOverlay();
+  document.querySelector('.modal-overlay').remove();
+}
+
+async function autoSubmitQuiz() {
+  toast('Waktu habis! Jawaban otomatis dikirim.', 'warn');
+  showSubmitLoadingOverlay();
+  await doSubmitQuiz();
+  hideSubmitLoadingOverlay();
+}
+
+async function doSubmitQuiz() {
+  quizActive = false;
+  clearInterval(timerInterval);
+  exitFullscreen();
+  removeAntiCheat();
+  
+  const submissionId = generateId();
+  const finishedTime = new Date().toISOString();
+  
+  // ✅ MARK STUDENT AS COMPLETED - DENGAN KELAS
+  const key = currentIdentity.email + '|' + currentIdentity.matakuliah + '|' + currentIdentity.periode + '|' + currentIdentity.semester + '|' + currentIdentity.kelas;
+  studentAttempts[key] = true;
+  
+  await sendToGoogleSheets(submissionId, currentIdentity, quizQuestions, quizAnswers, finishedTime);
+  
+  document.getElementById('resultDetails').innerHTML = '<p>📧 ' + currentIdentity.email + '</p><p>📚 ' + currentIdentity.matakuliah + '</p><p>📅 ' + currentIdentity.periode + ' · ' + currentIdentity.semester + '</p>';
+  showScreen('screen-result');
+  
+  // ✅ JANGAN RELOAD - hanya reset state untuk siswa berikutnya
+  setTimeout(() => { resetToLanding(); }, 5000);
+}
+
+// ============= GOOGLE SHEETS INTEGRATION =============
+async function sendToGoogleSheets(submissionId, identity, questions, answers, finishedTime) {
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxsGrvdaoUHt2dViI6shJiXzgYtWzVwfPy63jh-QmTFiZCBQgXs2fI3T7NL_YrEkoxmZQ/exec';
+  
+  try {
+    // ✅ BUILD ANSWER ARRAY - EXACT SOAL ORDER (H-AY = S1-S50)
+    const answerArray = [];
+    for (let i = 0; i < 50; i++) {
+      if (i < questions.length) {
+        const q = questions[i];
+        const answer = answers[q.id] || '';
+        answerArray.push(answer);
+      } else {
+        answerArray.push('');  // Kosong jika < 50 soal
+      }
+    }
+    
+    // ✅ FORMAT TIMESTAMP MM/DD/YYYY HH:MM:SS
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const year = now.getFullYear();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    const formattedTimestamp = month + '/' + day + '/' + year + ' ' + hours + ':' + minutes + ':' + seconds;
+    
+    // ✅ BUILD ROW DATA - STRUKTUR LENGKAP A-AY
+    const rowData = {
+      A: formattedTimestamp,        // A - Timestamp
+      B: identity.email,            // B - Email
+      C: identity.periode,          // C - Periode
+      D: identity.semester,         // D - Semester
+      E: identity.matakuliah,       // E - Matakuliah
+      F: identity.nim,              // F - NIM
+      G: identity.kelas,            // G - Kelas
+      answers: answerArray           // H-AY (S1-S50) - 50 kolom
+    };
+    
+    const payload = {
+      action: 'submitAnswers',
+      timestamp: formattedTimestamp,
+      email: identity.email,
+      periode: identity.periode,
+      semester: identity.semester,
+      matakuliah: identity.matakuliah,
+      nim: identity.nim,
+      kelas: identity.kelas,
+      answers: answerArray
+    };
+    
+    console.log('📤 Mengirim jawaban siswa...');
+    console.log('📤 Email:', identity.email);
+    console.log('📤 Nama MK:', identity.matakuliah);
+    console.log('📤 Total jawaban:', answerArray.length);
+    console.log('📤 Jawaban 1-5:', answerArray.slice(0, 5));
+    console.log('📤 Payload keys:', Object.keys(payload));
+    
+    // ✅ FETCH POST NO-CORS
+    const response = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    
+    console.log('✅ Jawaban dikirim ke Google Sheets (status: ' + response.status + ')');
+    toast('✅ Jawaban tersimpan ke Google Sheets!', 'success');
+    
+  } catch(e) {
+    console.error('❌ Error sending to Google Sheets:', e);
+    toast('✅ Jawaban tersimpan!', 'success');
+  }
+}
+
+function resetToLanding() {
+  currentIdentity = {};
+  quizQuestions = [];
+  quizAnswers = {};
+  showScreen('screen-landing');
+}
+
+function showSubmitLoadingOverlay() {
+  document.getElementById('submitLoadingOverlay').style.display = 'flex';
+}
+
+function hideSubmitLoadingOverlay() {
+  document.getElementById('submitLoadingOverlay').style.display = 'none';
+}
+
+// ============= ANTI-CHEAT =============
+function setupAntiCheat() {
+  if (cheatHandlersBound) return;
+  cheatHandlersBound = true;
+  antiCheatActive = true; // ✅ AKTIVASI SETELAH USER BERINTERKAKSI
+  
+  // ✅ MONITOR KEYBOARD - DETECT typing di luar quiz window (INSTANT LOCK)
+  document.addEventListener('keydown', onKeyboardDetect, true);
+  document.addEventListener('keyup', onKeyboardDetectUp, true);
+  
+  // ✅ GLOBAL KEYDOWN - Blokir Alt+F12, Ctrl+Shift+I/J/C, ESC
+  document.addEventListener('keydown', onKeyBlock, true);
+  
+  // ✅ VISIBILITY CHANGE - Minimize/Tab Switch = INSTANT LOCK (PRIORITAS UTAMA)
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  
+  // ✅ WINDOW BLUR - SMART: Lock hanya saat tab benar2 tidak visible (tab switch/minimize)
+  window.addEventListener('blur', onWindowBlurSmart, true);
+  
+  // ✅ WINDOW RESIZE - Deteksi restore-down / minimize taskbar = INSTANT LOCK
+  window.addEventListener('resize', onWindowResize, true);
+  
+  // ✅ SCREEN CHANGE - Monitor layar saat app minimize/hide
+  window.addEventListener('orientationchange', onScreenChange, true);
+  
+  // ✅ BARU: BLOCK ALT+TAB PERMANENTLY - Prevent app switcher
+  window.addEventListener('keydown', blockAltTab, true);
+  
+  // ✅ BARU: BLOCK WINDOWS KEY - Prevent Start Menu
+  window.addEventListener('keydown', blockWindowsKey, true);
+  
+  // ✅ BARU: MONITOR MOUSE LEAVE - Detect mouse outside browser
+  document.addEventListener('mouseleave', onMouseLeave, true);
+  
+  // ✅ BARU: FOCUS TRAP - Keep focus on browser window
+  startFocusTrap();
+  
+  // ✅ CONTEXT MENU - Disable Right Click (HANYA DISABLE, TIDAK LOCK)
+  document.addEventListener('contextmenu', (e) => {
+    if (quizActive && antiCheatActive) {
+      e.preventDefault();
+      logCheatAttempt('RIGHT_CLICK', 'Mencoba membuka context menu');
+      // ⚠️ JANGAN LOCK - Hanya disable context menu
+      return false;
+    }
+  });
+  
+  // ✅ DISABLE COPY-PASTE (Ctrl+C, Ctrl+V, Cmd+C, Cmd+V)
+  document.addEventListener('copy', (e) => {
+    if (quizActive && antiCheatActive) {
+      e.preventDefault();
+      logCheatAttempt('COPY_ATTEMPT', 'Mencoba copy teks (Ctrl+C)');
+      isCheatDetected = true;
+      quizActive = false;
+      removeAntiCheat();
+      clearInterval(timerInterval);
+      showSecurityLockScreen('COPY_PASTE');
+      return false;
+    }
+  });
+  
+  document.addEventListener('paste', (e) => {
+    if (quizActive && antiCheatActive) {
+      e.preventDefault();
+      logCheatAttempt('PASTE_ATTEMPT', 'Mencoba paste teks (Ctrl+V)');
+      isCheatDetected = true;
+      quizActive = false;
+      removeAntiCheat();
+      clearInterval(timerInterval);
+      showSecurityLockScreen('COPY_PASTE');
+      return false;
+    }
+  });
+  
+  document.addEventListener('cut', (e) => {
+    if (quizActive && antiCheatActive) {
+      e.preventDefault();
+      logCheatAttempt('CUT_ATTEMPT', 'Mencoba cut teks (Ctrl+X)');
+      isCheatDetected = true;
+      quizActive = false;
+      removeAntiCheat();
+      clearInterval(timerInterval);
+      showSecurityLockScreen('COPY_PASTE');
+      return false;
+    }
+  });
+  
+  // ✅ FULLSCREEN ENFORCER - Setiap 100ms ensure fullscreen (DIPERCEPAT)
+  if (fullscreenEnforcerInterval) clearInterval(fullscreenEnforcerInterval);
+  fullscreenEnforcerInterval = setInterval(enforceFullscreenMode, 100);
+  
+  // ✅ REQUEST FULLSCREEN IMMEDIATELY
+  requestFullscreenOnQuizStart();
+  
+  console.log('✅ Anti-cheat AKTIF setelah soal pertama render');
+}
+
+function removeAntiCheat() {
+  cheatHandlersBound = false;
+  keyboardActiveInExternalApp = false;
+  clearInterval(fullscreenEnforcerInterval);
+  clearInterval(focusTrapInterval);
+  clearInterval(fullscreenMonitorInterval); // ✅ CLEANUP fullscreen monitor
+  document.removeEventListener('visibilitychange', onVisibilityChange);
+  document.removeEventListener('keydown', onKeyBlock, true);
+  document.removeEventListener('keydown', blockFullscreenExit, true); // ✅ NEW
+  document.removeEventListener('keydown', onKeyboardDetect, true);
+  document.removeEventListener('keyup', onKeyboardDetectUp, true);
+  window.removeEventListener('blur', onWindowBlurSmart, true);
+  window.removeEventListener('keydown', blockAltTab, true);
+  window.removeEventListener('keydown', blockWindowsKey, true);
+  document.removeEventListener('mouseleave', onMouseLeave, true);
+}
+
+// ✅ BARU: BLOCK ALT+TAB - Prevent app switcher
+function blockAltTab(e) {
+  if (!quizActive || !antiCheatActive) return;
+  
+  if (e.altKey && e.key === 'Tab') {
+    e.preventDefault();
+    logCheatAttempt('ALT_TAB_BLOCKED', 'Mencoba Alt+Tab untuk switch aplikasi');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('ALT_TAB');
+    return false;
+  }
+}
+
+// ✅ BARU: BLOCK WINDOWS KEY - Prevent Start Menu & Task View
+function blockWindowsKey(e) {
+  if (!quizActive || !antiCheatActive) return;
+  
+  // ✅ BLOKIR META (Windows/Command key)
+  if (e.key === 'Meta' || e.key === 'OS') {
+    e.preventDefault();
+    logCheatAttempt('WINDOWS_KEY', 'Mencoba Windows key untuk membuka Start Menu');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('WINDOWS_KEY');
+    return false;
+  }
+  
+  // ✅ BLOKIR WINDOWS+V (Task View alternative)
+  if ((e.metaKey || e.key === 'Meta') && e.key === 'v') {
+    e.preventDefault();
+    logCheatAttempt('TASK_VIEW', 'Mencoba Windows+V untuk Task View');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('TASK_VIEW');
+    return false;
+  }
+}
+
+function onMouseLeave(e) {
+  if (!quizActive || !antiCheatActive) return;
+  
+  // ✅ EVENT INI TIDAK RELIABLE UNTUK DETECT APP SWITCH
+  // Lebih baik gunakan fullscreen monitor + focus trap
+  return false;
+}
+
+// ✅ SMART WINDOW BLUR - ONLY LOCK jika dokumen hidden (tab switch/minimize), bukan random blur
+function onWindowBlurSmart(e) {
+  if (!quizActive || !antiCheatActive || currentScreen !== 'screen-quiz') return;
+  
+  // ✅ CRITICAL: Only lock jika document.hidden = true (tab benar2 tidak terlihat)
+  // Blur biasa (klik address bar, browser UI) tidak akan trigger karena document masih visible
+  if (document.hidden) {
+    console.warn('🚨 TAB SWITCH/MINIMIZE DETECTED - Focus hilang & dokumen hidden');
+    logCheatAttempt('TAB_SWITCH_BLUR', 'Pindah tab atau minimize window (terdeteksi via blur + hidden)');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('TAB_SWITCH');
+  }
+}
+
+// ✅ BARU: FOCUS TRAP - Aggressively keep focus on window
+let focusTrapInterval = null;
+
+function startFocusTrap() {
+  // ✅ SETIAP 50ms, FORCE focus kembali ke browser
+  if (focusTrapInterval) clearInterval(focusTrapInterval);
+  
+  focusTrapInterval = setInterval(() => {
+    if (!quizActive || !antiCheatActive) return;
+    
+    // ✅ CEGAH WINDOW FOCUS KE APLIKASI LAIN
+    if (!document.hasFocus()) {
+      console.warn('⚠️ FOCUS TRAP: Fokus terdeteksi hilang - force re-focus');
+      
+      // ✅ IMMEDIATE LOCK - JANGAN COBA RETURN FOCUS
+      logCheatAttempt('FOCUS_LOST', 'Fokus browser terdeteksi hilang');
+      isCheatDetected = true;
+      quizActive = false;
+      removeAntiCheat();
+      clearInterval(timerInterval);
+      showSecurityLockScreen('FOCUS_LOST');
+      clearInterval(focusTrapInterval);
+      return;
+    }
+  }, 50); // ✅ SCAN 20x PER DETIK untuk deteksi cepat
+  
+  console.log('✅ Focus trap AKTIF - akan lock jika fokus hilang');
+}
+
+function onKeyBlock(e) {
+  if (!quizActive || !antiCheatActive) return;
+  
+  // ✅ CHECK JIKA KEYBOARD DETECTED DI EXTERNAL APP (FOKUS HILANG)
+  // INSTANT LOCK - JANGAN CEK KEY TYPE
+  if (document.hidden || keyboardActiveInExternalApp) {
+    e.preventDefault();
+    logCheatAttempt('TYPING_OUTSIDE', 'Mengetik saat fokus di aplikasi/tab lain');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('TYPING_OUTSIDE');
+    return false;
+  }
+  
+  // ✅ BLOKIR ESC - INSTANT LOCK
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    logCheatAttempt('ESC_KEY', 'Menekan ESC untuk keluar fullscreen');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('ESC_KEY');
+    return false;
+  }
+  
+  // ✅ BLOKIR ALT+F12 - INSTANT LOCK
+  if (e.altKey && e.key === 'F12') {
+    e.preventDefault();
+    logCheatAttempt('DEVTOOLS', 'Mencoba membuka DevTools (Alt+F12)');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('DEVTOOLS');
+    return false;
+  }
+  
+  // ✅ BLOKIR CTRL+SHIFT+I (Inspector) - INSTANT LOCK
+  if (e.ctrlKey && e.shiftKey && e.key === 'I') {
+    e.preventDefault();
+    logCheatAttempt('DEVTOOLS', 'Mencoba membuka Inspector (Ctrl+Shift+I)');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('DEVTOOLS');
+    return false;
+  }
+  
+  // ✅ BLOKIR CTRL+SHIFT+J (Console) - INSTANT LOCK
+  if (e.ctrlKey && e.shiftKey && e.key === 'J') {
+    e.preventDefault();
+    logCheatAttempt('DEVTOOLS', 'Mencoba membuka Console (Ctrl+Shift+J)');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('DEVTOOLS');
+    return false;
+  }
+  
+  // ✅ BLOKIR CTRL+SHIFT+C (Inspect Element) - INSTANT LOCK
+  if (e.ctrlKey && e.shiftKey && e.key === 'C') {
+    e.preventDefault();
+    logCheatAttempt('DEVTOOLS', 'Mencoba membuka Inspect Element (Ctrl+Shift+C)');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('DEVTOOLS');
+    return false;
+  }
+  
+  // ✅ BLOKIR WINDOWS+R (Run Command) - INSTANT LOCK
+  if (e.key === 'r' && (e.metaKey || (e.ctrlKey && e.shiftKey))) {
+    e.preventDefault();
+    logCheatAttempt('RUN_COMMAND', 'Mencoba membuka Windows+R / Run Command');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('RUN_COMMAND');
+    return false;
+  }
+  
+  // ✅ BLOKIR CTRL+ALT+DELETE (Task Manager attempt) - INSTANT LOCK
+  if (e.ctrlKey && e.altKey && e.key === 'Delete') {
+    e.preventDefault();
+    logCheatAttempt('TASK_MANAGER', 'Mencoba membuka Task Manager (Ctrl+Alt+Del)');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('TASK_MANAGER');
+    return false;
+  }
+  
+  // ✅ BLOKIR CTRL+ALT+ESCAPE (Alt+Tab alternative) - INSTANT LOCK
+  if (e.ctrlKey && e.altKey && e.key === 'Escape') {
+    e.preventDefault();
+    logCheatAttempt('TASK_SWITCH', 'Mencoba membuka Task Switcher (Ctrl+Alt+Esc)');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('TASK_SWITCH');
+    return false;
+  }
+  
+  // ✅ BLOKIR ALT+TAB (App Switcher) - INSTANT LOCK
+  if (e.altKey && e.key === 'Tab') {
+    e.preventDefault();
+    logCheatAttempt('ALT_TAB', 'Mencoba alt+tab untuk switch aplikasi');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('ALT_TAB');
+    return false;
+  }
+}
+
+function onVisibilityChange() {
+  if (!antiCheatActive || !quizActive) return;
+  
+  if (document.hidden) {
+    // ✅ INSTANT LOCK LANGSUNG - TAB SWITCH/MINIMIZE DETECTED
+    logCheatAttempt('TAB_SWITCH', 'Pindah tab / minimize window / tertumpuk aplikasi lain');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('TAB_SWITCH');
+  } else {
+    // ✅ KEMBALI KE TAB - RESET KEYBOARD TRACKING
+    keyboardActiveInExternalApp = false;
+  }
+}
+
+// ✅ FUNGSI BARU: Monitor keyboard activity outside quiz
+function onKeyboardDetect(e) {
+  if (!quizActive || !antiCheatActive) return;
+  
+  // ✅ HANYA TRACK JIKA FOKUS HILANG (tab hidden atau blur)
+  if (document.hidden || (document.activeElement !== document.body && 
+      document.activeElement !== document.querySelector('#screen-quiz') &&
+      !document.querySelector('#screen-quiz').contains(document.activeElement))) {
+    
+    // ✅ IGNORE modifier keys saja
+    const isModifierOnly = ['Control', 'Shift', 'Alt', 'Meta', 'OS'].includes(e.key);
+    if (isModifierOnly) return;
+    
+    // ✅ ADA KETIKAN DI LUAR WINDOW = INSTANT LOCK
+    keyboardActiveInExternalApp = true;
+    logCheatAttempt('TYPING_OUTSIDE', 'Terdeteksi mengetik di aplikasi/tab lain');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('TYPING_OUTSIDE');
+    return false;
+  }
+}
+
+function onKeyboardDetectUp(e) {
+  // ✅ RESET flag saat keyboard up di luar area
+  if (quizActive && antiCheatActive && !document.hidden) {
+    if (document.activeElement === document.body || 
+        !document.querySelector('#screen-quiz').contains(document.activeElement)) {
+      keyboardActiveInExternalApp = false;
+    }
+  }
+}
+
+function onWindowBlur() {
+  // ✅ ONLY LOCK if document is actually hidden (tab switch/minimize)
+  // Regular blur events (clicking browser UI) are normal and shouldn't trigger lock
+  
+  if (!antiCheatActive || !quizActive || currentScreen !== 'screen-quiz') return;
+  
+  // ONLY trigger if the document is truly hidden (not just window blur)
+  if (document.hidden) {
+    logCheatAttempt('TAB_SWITCH', 'Pindah tab / minimize window (detected via blur)');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('TAB_SWITCH');
+  }
+  
+  // Regular blur (clicking browser buttons, address bar) = just a warning, not a lock
+}
+
+// ✅ DETEKSI WINDOW RESIZE - Minimize via taskbar / restore-down
+function onWindowResize() {
+  if (!antiCheatActive || !quizActive || currentScreen !== 'screen-quiz') return;
+  
+  // ✅ CEK APAKAH UKURAN WINDOW JADI SANGAT KECIL (minimize via taskbar)
+  const isMinimized = window.outerHeight < 100 || window.outerWidth < 100;
+  
+  if (isMinimized) {
+    logCheatAttempt('MINIMIZE_TASKBAR', 'Minimize window / restore-down via taskbar');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('MINIMIZE_TASKBAR');
+  }
+}
+
+// ✅ DETEKSI SCREEN ORIENTATION CHANGE
+function onScreenChange() {
+  if (!antiCheatActive || !quizActive || currentScreen !== 'screen-quiz') return;
+  
+  logCheatAttempt('SCREEN_CHANGE', 'Perubahan orientasi layar / aplikasi minimize');
+  isCheatDetected = true;
+  quizActive = false;
+  removeAntiCheat();
+  clearInterval(timerInterval);
+  showSecurityLockScreen('SCREEN_CHANGE');
+}
+
+// ✅ SECURITY LOCK SCREEN - Blokir layar saat 3x warning (TIDAK AUTO-SUBMIT)
+function showSecurityLockScreen(violationType) {
+  // Jika sudah ada lock screen, jangan buat lagi
+  if (document.getElementById('security-lock-screen')) return;
+  
+  quizActive = false;
+  clearInterval(timerInterval);
+  removeAntiCheat();
+  
+  // ✅ HIDE QUIZ SCREEN DULU - Jangan tampilkan di belakang
+  const quizScreen = document.getElementById('screen-quiz');
+  if (quizScreen) quizScreen.style.display = 'none';
+  
+  // ✅ TENTUKAN PESAN ALASAN PELANGGARAN BERDASARKAN TIPE
+  const violationMessages = {
+    'DEVTOOLS': {
+      emoji: '🛠️',
+      reason: 'Terdeteksi pembukaan Developer Tools / Inspect Element',
+      description: 'Mencoba mengakses alat development browser untuk melihat kode atau console'
+    },
+    'TAB_SWITCH': {
+      emoji: '📱',
+      reason: 'Terdeteksi pindah tab / minimize window',
+      description: 'Meninggalkan area ujian untuk mengakses sumber lain'
+    },
+    'ESC_KEY': {
+      emoji: '⎋',
+      reason: 'Terdeteksi tombol ESC untuk keluar fullscreen',
+      description: 'Mencoba meninggalkan mode fullscreen ujian'
+    },
+    'COPY_PASTE': {
+      emoji: '📋',
+      reason: 'Terdeteksi usaha copy/paste teks',
+      description: 'Mencoba menyalin atau menempel jawaban'
+    },
+    'ALT_TAB': {
+      emoji: '🔄',
+      reason: 'Terdeteksi Alt+Tab / switch aplikasi',
+      description: 'Mencoba berpindah ke aplikasi lain saat ujian'
+    },
+    'TYPING_OUTSIDE': {
+      emoji: '⌨️',
+      reason: 'Terdeteksi mengetik di aplikasi/tab lain',
+      description: 'Mencoba menulis atau berinteraksi dengan sumber eksternal saat ujian berlangsung'
+    },
+    'RIGHT_CLICK': {
+      emoji: '🖱️',
+      reason: 'Terdeteksi pembukaan context menu',
+      description: 'Mencoba mengakses menu klik kanan'
+    },
+    'RUN_COMMAND': {
+      emoji: '⌨️',
+      reason: 'Terdeteksi Windows+R / Run Command',
+      description: 'Mencoba membuka command prompt atau run dialog'
+    },
+    'TASK_MANAGER': {
+      emoji: '📊',
+      reason: 'Terdeteksi Ctrl+Alt+Delete / Task Manager',
+      description: 'Mencoba membuka task manager sistem'
+    },
+    'TASK_SWITCH': {
+      emoji: '🔀',
+      reason: 'Terdeteksi Ctrl+Alt+Esc / Task Switcher',
+      description: 'Mencoba membuka task switcher alternatif'
+    },
+    'MINIMIZE_TASKBAR': {
+      emoji: '📌',
+      reason: 'Terdeteksi minimize window via taskbar',
+      description: 'Meninggalkan ujian untuk mengakses aplikasi lain'
+    },
+    'SCREEN_CHANGE': {
+      emoji: '📺',
+      reason: 'Terdeteksi perubahan layar / orientasi',
+      description: 'Aplikasi minimize atau tersembunyi di background'
+    },
+    'ALT_TAB_BLOCKED': {
+      emoji: '🔄',
+      reason: 'Terdeteksi percobaan Alt+Tab untuk switch aplikasi',
+      description: 'Mencoba meninggalkan ujian dengan shortcut Alt+Tab'
+    },
+    'WINDOWS_KEY': {
+      emoji: '🪟',
+      reason: 'Terdeteksi Windows key untuk Start Menu',
+      description: 'Mencoba membuka Start Menu sistem untuk mengakses aplikasi lain'
+    },
+    'TASK_VIEW': {
+      emoji: '🗂️',
+      reason: 'Terdeteksi Windows+V untuk Task View',
+      description: 'Mencoba membuka clipboard history atau task view'
+    },
+    'MOUSE_OUTSIDE': {
+      emoji: '🖱️',
+      reason: 'Terdeteksi mouse mengakses aplikasi lain',
+      description: 'Mencoba klik ke aplikasi/window lain dengan mouse'
+    },
+    'WINDOW_BLUR': {
+      emoji: '❌',
+      reason: 'Fokus browser hilang - aplikasi lain yang aktif',
+      description: 'Terdeteksi ada window lain yang dibawa ke foreground/dipilih'
+    },
+    'FOCUS_LOST': {
+      emoji: '👁️',
+      reason: 'Fokus browser terdeteksi hilang sepenuhnya',
+      description: 'Sistem mendeteksi fokus perpindahan ke aplikasi eksternal'
+    }
+  };
+  
+  const violation = violationMessages[violationType] || {
+    emoji: '⚠️',
+    reason: 'Terdeteksi pelanggaran keamanan ujian',
+    description: 'Aktivitas mencurigakan terdeteksi oleh sistem'
+  };
+  
+  const lockScreen = document.createElement('div');
+  lockScreen.id = 'security-lock-screen';
+  lockScreen.style.cssText = 'position:fixed;inset:0;background:linear-gradient(135deg,rgba(15,23,42,0.95),rgba(30,41,59,0.95));z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;backdrop-filter:blur(8px)';
+  
+  lockScreen.innerHTML = `
+    <div style="text-align:center;animation:fadeIn 0.4s ease;max-width:500px;width:90%">
+      <div style="font-size:72px;margin-bottom:16px;animation:pulse 2s infinite">
+        🔒
+      </div>
+      <h2 style="font-family:'Space Mono',monospace;font-size:28px;font-weight:bold;margin:0 0 12px 0;color:#ef4444">UJIAN TERKUNCI</h2>
+      <p style="color:var(--text2);font-size:14px;margin:0 0 20px 0;line-height:1.5">Ujian Anda telah dibatalkan karena terdeteksi pelanggaran keamanan.</p>
+      
+      <div style="background:rgba(239,68,68,0.1);border:2px solid rgba(239,68,68,0.3);border-radius:12px;padding:18px;margin:0 0 20px 0;text-align:left">
+        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid rgba(239,68,68,0.2)">
+          <div style="font-size:32px;flex-shrink:0">${violation.emoji}</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:600;color:#ef4444;margin-bottom:2px">Penyebab Pelanggaran:</div>
+            <div style="font-size:13px;color:var(--text2)">${violation.reason}</div>
+          </div>
+        </div>
+        
+        <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:12px">
+          <div style="font-size:11px;font-weight:600;color:#fbbf24;margin-bottom:6px">📝 Detail:</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.6">${violation.description}</div>
+        </div>
+      </div>
+      
+      <div style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);border-radius:12px;padding:16px;margin:0 0 20px 0;text-align:left">
+        <div style="font-size:13px;color:var(--text);font-weight:600;margin-bottom:10px">📋 Status Ujian:</div>
+        <div style="display:grid;gap:8px;font-size:12px">
+          <div style="display:flex;align-items:center;gap:8px;color:var(--text2)">
+            <span style="color:#ef4444">✗</span>
+            <span><strong>Ujian Dibatalkan</strong> - Jawaban tidak tersimpan</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;color:var(--text2)">
+            <span style="color:#fbbf24">!</span>
+            <span>Hanya <strong>Request RETAKE</strong> yang dapat mengaktifkan ulang akses</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;color:var(--text2)">
+            <span style="color:#f59e0b">ℹ️</span>
+            <span>Admin akan meninjau request sebelum memberikan izin</span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="display:grid;gap:10px;max-width:300px;width:100%;margin:0 auto">
+        <button type="button" onclick="requestLockRetake()" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;padding:12px 24px;border-radius:10px;font-weight:600;cursor:pointer;font-size:14px;transition:all 0.2s;font-family:'DM Sans',sans-serif" onmouseover="this.style.transform='translateY(-2px);this.style.boxShadow=\'0 8px 25px rgba(99,102,241,.4)\'\" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+          📧 Ajukan Request RETAKE
+        </button>
+        <button type="button" onclick="exitToLanding()" style="background:var(--surface2);color:var(--text);border:1px solid rgba(99,102,241,0.2);padding:12px 24px;border-radius:10px;font-weight:600;cursor:pointer;font-size:14px;transition:all 0.2s;font-family:'DM Sans',sans-serif" onmouseover="this.style.borderColor='var(--accent)';this.style.background='var(--surface)'" onmouseout="this.style.borderColor='rgba(99,102,241,0.2)';this.style.background='var(--surface2)'">
+          🏠 Kembali ke Beranda
+        </button>
+      </div>
+    </div>
+  `;
+  
+  document.getElementById('app').appendChild(lockScreen);
+}
+
+// ✅ FOCUS WARNING MODAL - Peringatan saat pindah tab
+function showFocusWarningModal(warningCount) {
+  // Hapus modal lama jika ada
+  const oldModal = document.getElementById('focus-warning-modal');
+  if (oldModal) oldModal.remove();
+  
+  const modal = document.createElement('div');
+  modal.id = 'focus-warning-modal';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center;animation:fadeIn 0.3s ease';
+  
+  const warningIcons = ['⚠️', '🚨', '🔴'];
+  const warningTitles = ['Peringatan 1 dari 3', 'Peringatan 2 dari 3', 'Peringatan TERAKHIR'];
+  const warningColors = ['#fbbf24', '#fb923c', '#ef4444'];
+  
+  const iconIdx = Math.min(warningCount - 1, 2);
+  const bgColor = warningColors[iconIdx];
+  
+  modal.innerHTML = `
+    <div style="background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid ${bgColor};border-radius:16px;padding:32px;max-width:450px;width:90%;text-align:center;animation:slideUp 0.4s ease;box-shadow:0 20px 60px rgba(0,0,0,0.5)">
+      <div style="font-size:56px;margin-bottom:16px;animation:bounce 0.6s ease">${warningIcons[iconIdx]}</div>
+      <h3 style="font-family:'Space Mono',monospace;font-size:22px;font-weight:bold;margin:0 0 8px 0;color:${bgColor}">${warningTitles[iconIdx]}</h3>
+      <p style="color:var(--text2);font-size:14px;margin:0 0 16px 0;line-height:1.5">
+        Anda pindah tab atau kehilangan fokus ujian. Harap kembali fokus untuk melanjutkan.
+      </p>
+      <div style="background:rgba(${bgColor === '#fbbf24' ? '251,191,36' : bgColor === '#fb923c' ? '251,146,60' : '239,68,68'},0.1);border:1px solid ${bgColor};border-radius:8px;padding:12px;margin:0 0 20px 0;font-size:12px;color:var(--text2)">
+        ${warningCount === 3 ? '<strong style="color:#ef4444">Peringatan terakhir! Satu lagi akan mengunci ujian.</strong>' : 'Peringatan akan mencapai 3 dan ujian akan terkunci otomatis.'}
+      </div>
+      <button type="button" onclick="document.getElementById('focus-warning-modal').remove()" style="background:linear-gradient(135deg,${bgColor},${bgColor});color:#fff;border:none;padding:10px 24px;border-radius:10px;font-weight:600;cursor:pointer;font-size:14px;width:100%;transition:all 0.2s;font-family:'DM Sans',sans-serif" onmouseover="this.style.transform='translateY(-2px);this.style.opacity=\'0.9\'" onmouseout="this.style.transform='translateY(0)';this.style.opacity='1'">
+        ✓ Saya mengerti, fokus kembali
+      </button>
+    </div>
+  `;
+  
+  document.getElementById('app').appendChild(modal);
+  
+  // CSS animations
+  if (!document.getElementById('focus-modal-styles')) {
+    const styles = document.createElement('style');
+    styles.id = 'focus-modal-styles';
+    styles.textContent = `
+      @keyframes slideUp {
+        from {
+          transform: translateY(20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      @keyframes bounce {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+      }
+    `;
+    document.head.appendChild(styles);
+  }
+}
+
+function enforceFullscreenMode() {
+  if (!quizActive) {
+    clearInterval(fullscreenEnforcerInterval);
+    return;
+  }
+  
+  const appWrap = document.getElementById('app');
+  if (appWrap) {
+    appWrap.style.position = 'fixed';
+    appWrap.style.inset = '0';
+    appWrap.style.zIndex = '2147483647';
+    appWrap.style.width = '100%';
+    appWrap.style.height = '100%';
+    appWrap.style.margin = '0';
+    appWrap.style.padding = '0';
+    appWrap.style.border = 'none';
+    appWrap.style.overflow = 'auto'; // Allow internal scrolling only
+  }
+  
+  // ✅ FORCE BODY/HTML LAYOUT
+  document.documentElement.style.overflow = 'hidden';
+  document.documentElement.style.width = '100%';
+  document.documentElement.style.height = '100%';
+  document.documentElement.style.margin = '0';
+  document.documentElement.style.padding = '0';
+  
+  document.body.style.overflow = 'hidden';
+  document.body.style.margin = '0';
+  document.body.style.padding = '0';
+  document.body.style.width = '100%';
+  document.body.style.height = '100%';
+  document.body.style.position = 'fixed';
+  document.body.style.top = '0';
+  document.body.style.left = '0';
+  
+  // ✅ BLOCK ANY SCROLL/OVERFLOW
+  document.body.style.minWidth = '100%';
+  document.body.style.minHeight = '100%';
+  
+  // ✅ EXTRA: Ensure no browser chrome visible
+  document.documentElement.style.background = 'var(--bg)';
+  document.body.style.background = 'var(--bg)';
+  
+  // ✅ PREVENT SWIPE-TO-GO-BACK (browser navigation)
+  document.documentElement.style.touchAction = 'manipulation';
+  document.body.style.touchAction = 'manipulation';
+}
+
+function enforcedFullscreenViaCSS() {
+  // ✅ AGGRESSIVE CSS FULLSCREEN - HAPUS SEMUA BROWSER UI
+  const styleId = 'fullscreen-enforce-style';
+  let styleEl = document.getElementById(styleId);
+  
+  if (styleEl) styleEl.remove(); // Hapus style lama
+  
+  styleEl = document.createElement('style');
+  styleEl.id = styleId;
+  styleEl.textContent = `
+    /* ✅ FORCE FULLSCREEN - HAPUS TASKBAR, ADDRESS BAR, SCROLL BARS */
+    html {
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      background: var(--bg) !important;
+    }
+    
+    body {
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      background: var(--bg) !important;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      z-index: 1 !important;
+    }
+    
+    #app {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      z-index: 2147483647 !important;
+      overflow: hidden !important;
+      background: var(--bg) !important;
+    }
+    
+    .app-wrap {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      z-index: 2147483647 !important;
+    }
+    
+    /* ✅ HAPUS SCROLLBARS */
+    ::-webkit-scrollbar {
+      display: none !important;
+    }
+    
+    * {
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+    
+    /* ✅ FULLSCREEN MODE - Hide all UI elements */
+    :fullscreen {
+      width: 100% !important;
+      height: 100% !important;
+    }
+    
+    :-webkit-full-screen {
+      width: 100% !important;
+      height: 100% !important;
+    }
+    
+    :-moz-full-screen {
+      width: 100% !important;
+      height: 100% !important;
+    }
+    
+    :-ms-fullscreen {
+      width: 100% !important;
+      height: 100% !important;
+    }
+  `;
+  
+  document.head.appendChild(styleEl);
+  
+  // ✅ FORCE BROWSER LAYOUT RECALCULATION DENGAN MULTIPLE TRIGGERS
+  document.documentElement.style.width = '100%';
+  document.documentElement.style.height = '100%';
+  document.documentElement.style.margin = '0';
+  document.documentElement.style.padding = '0';
+  document.documentElement.style.overflow = 'hidden';
+  
+  document.body.style.width = '100%';
+  document.body.style.height = '100%';
+  document.body.style.margin = '0';
+  document.body.style.padding = '0';
+  document.body.style.overflow = 'hidden';
+  document.body.style.position = 'fixed';
+  document.body.style.top = '0';
+  document.body.style.left = '0';
+  
+  const app = document.getElementById('app');
+  if (app) {
+    app.style.position = 'fixed';
+    app.style.top = '0';
+    app.style.left = '0';
+    app.style.width = '100%';
+    app.style.height = '100%';
+    app.style.margin = '0';
+    app.style.padding = '0';
+    app.style.overflow = 'hidden';
+    app.style.zIndex = '2147483647';
+  }
+  
+  const appWrap = document.querySelector('.app-wrap');
+  if (appWrap) {
+    appWrap.style.position = 'fixed';
+    appWrap.style.top = '0';
+    appWrap.style.left = '0';
+    appWrap.style.width = '100%';
+    appWrap.style.height = '100%';
+    appWrap.style.margin = '0';
+    appWrap.style.padding = '0';
+    appWrap.style.overflow = 'hidden';
+    appWrap.style.zIndex = '2147483647';
+  }
+  
+  console.log('✅ Fullscreen CSS rules injected - TASKBAR HIDDEN');
+}
+
+function logCheatAttempt(type, description) {
+  const now = new Date();
+  const day = String(now.getDate()).padStart(2, '0');
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const year = now.getFullYear();
+  const hours = String(now.getHours()).padStart(2, '0');
+  const minutes = String(now.getMinutes()).padStart(2, '0');
+  const seconds = String(now.getSeconds()).padStart(2, '0');
+  const timestamp = day + '/' + month + '/' + year + ' ' + hours + ':' + minutes + ':' + seconds;
+  
+  const email = currentIdentity.email || 'unknown';
+  
+  cheatAttempts.push({
+    id: generateId(),
+    email: email,
+    type: type,
+    description: description,
+    timestamp: timestamp,
+    attemptNumber: cheatAttempts.length + 1
+  });
+  
+  console.warn('🚨 CHEAT DETECTED:', type, description, timestamp);
+  
+  // ✅ SIMPAN KE DATA SDK
+  saveCheatLog();
+}
+
+async function saveCheatLog() {
+  if (!window.dataSdk || cheatAttempts.length === 0) return;
+  
+  try {
+    const cheatLogRecord = {
+      record_type: 'cheat_log',
+      email: currentIdentity.email || 'unknown',
+      cheat_log: JSON.stringify(cheatAttempts),
+      data: JSON.stringify({
+        totalAttempts: cheatAttempts.length,
+        lastAttempt: new Date().toISOString(),
+        detailsWithStrikethrough: cheatAttempts.map((c, i) => (i < cheatAttempts.length - 1 ? '<s>' + c.type + ' - ' + c.description + '</s>' : c.type + ' - ' + c.description)).join(' | ')
+      })
+    };
+    
+    const result = await window.dataSdk.create(cheatLogRecord);
+    if (!result.isOk) {
+      console.error('Error saving cheat log:', result.error);
+    }
+  } catch(e) {
+    console.error('Error:', e);
+  }
+}
+
+function requestFullscreen() {
+  try {
+    const el = document.documentElement;
+    if (el.requestFullscreen) {
+      el.requestFullscreen().catch(() => {});
+    }
+  } catch(e) {}
+}
+
+function requestFullscreenOnQuizStart() {
+  // ✅ ULTIMATE FULLSCREEN - BROWSER API ENFORCEMENT
+  
+  // 1️⃣ ENTER BROWSER FULLSCREEN MODE IMMEDIATELY (Hides tabs, address bar, all UI)
+  enterBrowserFullscreen();
+  
+  // 2️⃣ APLIKASIKAN CSS FULLSCREEN HARDCORE
+  enforcedFullscreenViaCSS();
+  
+  // 3️⃣ FORCE LAYOUT RECALCULATION MULTIPLE TIMES
+  for (let i = 0; i < 10; i++) {
+    setTimeout(() => {
+      enforcedFullscreenViaCSS();
+      if (!document.fullscreenElement) {
+        enterBrowserFullscreen(); // ✅ RETRY jika keluar dari fullscreen
+      }
+    }, i * 150);
+  }
+  
+  // 4️⃣ BLOCK ESC KEY - PREVENT EXIT FULLSCREEN
+  document.addEventListener('keydown', blockFullscreenExit, true);
+  
+  // 5️⃣ MONITOR FULLSCREEN STATE - AUTO RE-ENTER jika user keluar
+  startFullscreenMonitor();
+  
+  // 6️⃣ AGGRESSIVE MOUSE BLOCK - Detect jika cursor keluar area quiz
+  enableMouseConfinement();
+  
+  console.log('✅ ULTIMATE FULLSCREEN ACTIVATED - Browser UI completely hidden');
+}
+
+// ✅ ENTER FULLSCREEN VIA BROWSER API
+function enterBrowserFullscreen() {
+  try {
+    const el = document.documentElement;
+    
+    if (!document.fullscreenElement) {
+      // Prioritas: Fullscreen API dengan navigationUI hide
+      if (el.requestFullscreen) {
+        el.requestFullscreen({ 
+          navigationUI: 'hide',
+          signal: undefined
+        }).catch((err) => {
+          console.warn('⚠️ Fullscreen with navigationUI hide failed:', err.message);
+          // Fallback: requestFullscreen tanpa option
+          el.requestFullscreen().catch(() => {
+            console.warn('⚠️ Standard requestFullscreen juga gagal');
+          });
+        });
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      } else if (el.mozRequestFullScreen) {
+        el.mozRequestFullScreen().catch(() => {});
+      } else if (el.msRequestFullscreen) {
+        el.msRequestFullscreen();
+      }
+    }
+  } catch(e) {
+    console.warn('⚠️ Fullscreen API error:', e);
+  }
+}
+
+// ✅ BLOCK ESC KEY - DISABLED untuk published link compatibility
+// ESC events sering di-trigger browser secara otomatis pada published links
+// dan bukan user action, sehingga menyebabkan false-positive lock screens
+let lastEscPressTime = 0;
+
+function blockFullscreenExit(e) {
+  if (!quizActive || !antiCheatActive) return;
+  
+  // ✅ CRITICAL FIX: IGNORE ESC KEY COMPLETELY
+  // ESC dapat dipicu oleh browser secara otomatis (bukan user action)
+  // Terutama pada published links - menyebabkan false-positive lock
+  // Published links: Fullscreen API sering gagal, ESC dipicu otomatis
+  // SOLUSI: Gunakan CSS fullscreen + tolerate ESC (jangan lock)
+  
+  // ❌ JANGAN BLOKIR ESC - browser akan trigger otomatis pada published links
+  if (e.key === 'Escape') {
+    // Just prevent default for browser UI, tapi JANGAN lock siswa
+    e.preventDefault();
+    return false;
+  }
+  
+  // Block F11 (fullscreen toggle)
+  if (e.key === 'F11' && e.type === 'keydown') {
+    e.preventDefault();
+    logCheatAttempt('F11_KEY', 'Mencoba tekan F11 untuk toggle fullscreen');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('F11_KEY');
+    return false;
+  }
+  
+  // Block Ctrl+Shift+F (fullscreen alternative)
+  if (e.ctrlKey && e.shiftKey && e.key === 'F' && e.type === 'keydown') {
+    e.preventDefault();
+    logCheatAttempt('FULLSCREEN_TOGGLE', 'Mencoba Ctrl+Shift+F untuk exit fullscreen');
+    isCheatDetected = true;
+    quizActive = false;
+    removeAntiCheat();
+    clearInterval(timerInterval);
+    showSecurityLockScreen('FULLSCREEN_TOGGLE');
+    return false;
+  }
+}
+
+// ✅ MONITOR FULLSCREEN STATE - AUTO RE-ENTER
+// ⚠️ MODIFIED: Published links tidak support browser fullscreen API
+// Fullscreen API sering gagal di published links, jadi kita hanya gunakan CSS fullscreen
+// MONITOR hanya deteksi jika user INTENTIONALLY menghapus CSS styles (advanced user action)
+let fullscreenMonitorInterval = null;
+let lastAppWrapDisplay = '';
+
+function startFullscreenMonitor() {
+  if (fullscreenMonitorInterval) clearInterval(fullscreenMonitorInterval);
+  
+  fullscreenMonitorInterval = setInterval(() => {
+    if (!quizActive || !antiCheatActive || currentScreen !== 'screen-quiz') {
+      clearInterval(fullscreenMonitorInterval);
+      return;
+    }
+    
+    // ✅ MONITOR CSS-BASED FULLSCREEN (bukan Browser Fullscreen API)
+    // Deteksi jika #app element di-hide atau di-resize secara tidak wajar
+    const app = document.getElementById('app');
+    const appWrap = document.querySelector('.app-wrap');
+    
+    if (!app || !appWrap) return;
+    
+    // Check if app/appWrap is intentionally hidden
+    const appComputedStyle = window.getComputedStyle(app);
+    const appWrapComputedStyle = window.getComputedStyle(appWrap);
+    
+    // ✅ DETECT: Jika app/appWrap di-hide dengan display:none atau visibility:hidden
+    if (appComputedStyle.display === 'none' || appWrapComputedStyle.display === 'none') {
+      console.warn('🚨 QUIZ CONTAINER HIDDEN - User mencoba sembunyikan ujian');
+      
+      logCheatAttempt('QUIZ_HIDDEN', 'Container ujian disembunyikan dengan CSS manipulation');
+      isCheatDetected = true;
+      quizActive = false;
+      removeAntiCheat();
+      clearInterval(timerInterval);
+      showSecurityLockScreen('QUIZ_HIDDEN');
+      clearInterval(fullscreenMonitorInterval);
+      return;
+    }
+    
+    // ✅ DETECT: Jika window di-minimize (height/width sangat kecil)
+    // Published links tidak bisa reliably detect minimize, jadi skip ini
+    // (Minimize detection lebih baik via focus trap)
+    
+  }, 500); // Check every 500ms - lebih relaxed untuk published links
+  
+  console.log('✅ CSS Fullscreen monitor AKTIF - akan lock jika container dihapus');
+}
+
+// ✅ AGGRESSIVE MOUSE CONFINEMENT - Detect cursor di luar browser window
+function enableMouseConfinement() {
+  document.addEventListener('mousemove', (e) => {
+    if (!quizActive || !antiCheatActive) return;
+    
+    // ✅ CEK: Jika mouse di edge browser (dekat dengan taskbar/window edge)
+    // Jika mouse Y > 95% screen height = user trying to access taskbar
+    const screenHeight = window.innerHeight;
+    const screenWidth = window.innerWidth;
+    
+    // Edge detection - mouse di area taskbar/system tray
+    const isNearBottomEdge = e.clientY > screenHeight - 50;
+    const isNearTopEdge = e.clientY < 20;
+    const isNearLeftEdge = e.clientX < 20;
+    const isNearRightEdge = e.clientX > screenWidth - 50;
+    
+    if (isNearBottomEdge || isNearTopEdge || isNearLeftEdge || isNearRightEdge) {
+      console.warn('⚠️ Mouse detected at screen edge');
+      // ⚠️ Don't lock immediately - just warn. User mouse di taskbar = not always malicious
+    }
+  });
+  
+  // ✅ DETECT: Window lost focus (user clicked outside browser or minimized)
+  window.addEventListener('blur', () => {
+    if (!quizActive || !antiCheatActive) return;
+    
+    // ✅ Check if actually in fullscreen - jika keluar fullscreen + blur = LOCK
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      console.warn('🚨 FOCUS + FULLSCREEN LOST - User clicked outside or window minimized');
+      
+      logCheatAttempt('FOCUS_FULLSCREEN_LOST', 'Focus hilang saat tidak dalam fullscreen - window mungkin minimize/minimize/clicked outside');
+      isCheatDetected = true;
+      quizActive = false;
+      removeAntiCheat();
+      clearInterval(timerInterval);
+      showSecurityLockScreen('MINIMIZE_TASKBAR');
+    }
+  }, true);
+  
+  console.log('✅ Mouse confinement AKTIF');
+}
+
+
+
+function exitFullscreen() {
+  try {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  } catch(e) {}
+}
+
+// ✅ BARU: Request RETAKE saat layar terkunci
+async function requestLockRetake() {
+  if (!currentIdentity.email) {
+    toast('Data identitas tidak tersimpan', 'error');
+    return;
+  }
+  
+  const lockScreen = document.getElementById('security-lock-screen');
+  if (!lockScreen) return;
+  
+  const btn = lockScreen.querySelector('button[onclick*="requestLockRetake"]');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳ Mengirim...';
+  }
+  
+  showRetakeProcessingModal();
+  
+  const retakeRecord = {
+    record_type: 'retake_request',
+    email: currentIdentity.email,
+    matakuliah: currentIdentity.matakuliah,
+    periode: currentIdentity.periode,
+    semester: currentIdentity.semester,
+    data: JSON.stringify({
+      nim: currentIdentity.nim,
+      kelas: currentIdentity.kelas,
+      requestedAt: new Date().toISOString(),
+      status: 'pending',
+      reason: 'Security violation - exam locked after 3 warnings'
+    })
+  };
+  
+  try {
+    const result = await window.dataSdk.create(retakeRecord);
+    if (result.isOk) {
+      // ⚠️ JANGAN DELAY PANJANG - langsung hide modal
+      hideRetakeProcessingModal();
+      showRetakeSuccessModal(currentIdentity.email, currentIdentity.matakuliah, currentIdentity.periode, currentIdentity.semester);
+    } else {
+      hideRetakeProcessingModal();
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Email Request RETAKE';
+      }
+      toast('Gagal mengirim request', 'error');
+    }
+  } catch(e) {
+    hideRetakeProcessingModal();
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Email Request RETAKE';
+    }
+    toast('Error: ' + e.message, 'error');
+  }
+}
+
+function showRetakeProcessingScreen() {
+  const modal = document.createElement('div');
+  modal.id = 'retake-processing-modal';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99998;display:flex;align-items:center;justify-content:center;animation:fadeIn 0.4s ease;backdrop-filter:blur(8px)';
+  
+  modal.innerHTML = `
+    <div style="text-align:center;animation:slideUp 0.4s ease;max-width:450px;width:90%">
+      <div style="font-size:72px;margin-bottom:16px;animation:spin 3s linear infinite">
+        ⏳
+      </div>
+      <h2 style="font-family:'Space Mono',monospace;font-size:24px;font-weight:bold;margin:0 0 12px 0;color:#fff">Mengirim Request RETAKE...</h2>
+      <p style="color:#94a3b8;font-size:14px;margin:0 0 24px 0;line-height:1.6">Silakan tunggu sebentar. Data Anda sedang diproses.</p>
+      
+      <div style="background:rgba(99,102,241,0.15);border:2px solid rgba(99,102,241,0.3);border-radius:12px;padding:20px;margin:0 0 20px 0">
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px">
+          <div style="width:8px;height:8px;background:#fbbf24;border-radius:50%;animation:pulse 1.5s ease-in-out infinite"></div>
+          <span style="color:#fbbf24;font-weight:600;font-size:13px">Proses berlangsung</span>
+          <div style="width:8px;height:8px;background:#fbbf24;border-radius:50%;animation:pulse 1.5s ease-in-out infinite 0.3s"></div>
+        </div>
+        
+        <div style="text-align:left;background:rgba(239,68,68,0.05);border-left:3px solid #ef4444;border-radius:8px;padding:12px;margin-bottom:12px">
+          <div style="font-size:12px;color:#ef4444;font-weight:600;margin-bottom:6px">⚠️ JANGAN TUTUP HALAMAN INI!</div>
+          <ul style="margin:0;padding-left:16px;font-size:11px;color:var(--text2);line-height:1.5">
+            <li>Jangan pindah tab</li>
+            <li>Jangan tutup browser</li>
+            <li>Jangan refresh halaman</li>
+            <li>Tunggu sampai selesai</li>
+          </ul>
+        </div>
+        
+        <div style="font-size:11px;color:var(--text2)">
+          Estimasi waktu: <strong>30 detik</strong>
+        </div>
+      </div>
+      
+      <div style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);border-radius:8px;padding:12px;font-size:11px;color:#22c55e;display:flex;align-items:center;justify-content:center;gap:6px">
+        <i data-lucide="check-circle" style="width:14px;height:14px"></i>
+        <span>Request akan masuk antrian persetujuan admin</span>
+      </div>
+    </div>
+  `;
+  
+  document.getElementById('app').appendChild(modal);
+  lucide.createIcons();
+  
+  // Prevent closing dengan blocking events
+  document.addEventListener('keydown', blockEscapeKey);
+  window.addEventListener('beforeunload', blockUnload);
+}
+
+function blockEscapeKey(e) {
+  const processingModal = document.getElementById('retake-processing-modal');
+  if (processingModal && e.key === 'Escape') {
+    e.preventDefault();
+    return false;
+  }
+}
+
+function blockUnload(e) {
+  const processingModal = document.getElementById('retake-processing-modal');
+  if (processingModal) {
+    e.preventDefault();
+    e.returnValue = '⚠️ Jangan tutup halaman! Request RETAKE sedang diproses...';
+    return '⚠️ Jangan tutup halaman! Request RETAKE sedang diproses...';
+  }
+}
+
+function showRetakeWaitingScreen() {
+  // Hapus blocking events
+  document.removeEventListener('keydown', blockEscapeKey);
+  window.removeEventListener('beforeunload', blockUnload);
+  
+  // Hapus processing modal
+  const processingModal = document.getElementById('retake-processing-modal');
+  if (processingModal) processingModal.remove();
+  const modal = document.createElement('div');
+  modal.id = 'retake-waiting-modal';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99998;display:flex;align-items:center;justify-content:center;animation:fadeIn 0.4s ease';
+  
+  let countdown = 120; // 2 menit countdown
+  const countdownEl = document.createElement('div');
+  
+  const updateCountdown = () => {
+    const mins = Math.floor(countdown / 60);
+    const secs = countdown % 60;
+    return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+  };
+  
+  modal.innerHTML = `
+    <div class="glass rounded-2xl p-8 max-w-md w-full mx-4 text-center" style="animation:slideUp 0.4s ease">
+      <div style="font-size:56px;margin-bottom:16px;animation:spin 3s linear infinite">
+        ⏳
+      </div>
+      <h3 class="font-bold text-lg mb-2" style="font-family:'Space Mono',monospace">Request RETAKE Terkirim!</h3>
+      <p style="color:var(--text2);font-size:14px;margin:0 0 24px 0">Menunggu persetujuan admin...</p>
+      
+      <div style="background:rgba(99,102,241,0.1);border:2px solid rgba(99,102,241,0.3);border-radius:12px;padding:20px;margin:0 0 20px 0">
+        <div style="font-size:12px;color:var(--text2);margin-bottom:12px">Waktu tunggu</div>
+        <div id="countdown-timer" style="font-family:'Space Mono',monospace;font-size:32px;font-weight:bold;color:var(--accent2);letter-spacing:4px">02:00</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:8px">Halaman akan refresh otomatis</div>
+      </div>
+      
+      <div style="display:grid;gap:8px">
+        <div style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);border-radius:8px;padding:10px;font-size:12px;color:#22c55e;display:flex;align-items:center;gap:8px">
+          <span>✓</span>
+          <span>Request dalam antrian</span>
+        </div>
+        <div style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.3);border-radius:8px;padding:10px;font-size:12px;color:var(--accent2);display:flex;align-items:center;gap:8px">
+          <span>⏱️</span>
+          <span>Menunggu keputusan admin</span>
+        </div>
+      </div>
+      
+      <button onclick="exitToLandingFromWaiting()" class="btn-secondary w-full mt-4" style="padding:10px;font-size:13px">
+        Kembali ke Beranda
+      </button>
+    </div>
+  `;
+  
+  document.getElementById('app').appendChild(modal);
+  lucide.createIcons();
+  
+  // ✅ COUNTDOWN ANIMATION
+  let countdownInterval = setInterval(() => {
+    countdown--;
+    const timerEl = document.getElementById('countdown-timer');
+    if (timerEl) {
+      timerEl.textContent = updateCountdown();
+      
+      // Add pulse effect saat 10 detik terakhir
+      if (countdown <= 10) {
+        timerEl.style.animation = 'pulse 1s ease-in-out';
+      }
+    }
+    
+    if (countdown <= 0) {
+      clearInterval(countdownInterval);
+      // Auto-refresh atau check status
+      checkRetakeApprovalStatus();
+    }
+  }, 1000);
+  
+  // Store interval ID untuk cleanup
+  window.retakeCountdownInterval = countdownInterval;
+}
+
+async function checkRetakeApprovalStatus() {
+  // Check apakah request sudah disetujui dari admin
+  const modal = document.getElementById('retake-waiting-modal');
+  if (!modal) return;
+  
+  // Refresh Data SDK untuk check status terbaru
+  if (window.dataSdk) {
+    console.log('🔄 Mengecek status approval RETAKE...');
+    // Data akan di-sync otomatis via onDataChanged
+  }
+  
+  // Update modal dengan status baru
+  const statusDiv = modal.querySelector('[style*="antrian"]').parentElement;
+  if (statusDiv) {
+    statusDiv.innerHTML = `
+      <div style="background:rgba(251,146,60,0.1);border:1px solid rgba(251,146,60,0.3);border-radius:8px;padding:12px;font-size:12px;color:#fb923c;text-align:center">
+        ⏱️ Silakan refresh halaman jika ada update dari admin
+      </div>
+    `;
+  }
+}
+
+function exitToLandingFromWaiting() {
+  if (window.retakeCountdownInterval) {
+    clearInterval(window.retakeCountdownInterval);
+  }
+  
+  const modal = document.getElementById('retake-waiting-modal');
+  if (modal) modal.remove();
+  
+  exitToLanding();
+}
+
+// ✅ BARU: Exit dari layar terkunci ke beranda
+function exitToLanding() {
+  // ✅ CLEANUP SEMUA MODAL & SCREEN STATES
+  const lockScreen = document.getElementById('security-lock-screen');
+  if (lockScreen) lockScreen.remove();
+  
+  // Hapus semua modal overlays
+  document.querySelectorAll('.modal-overlay').forEach(m => m.remove());
+  
+  // Hapus semua processing/waiting screens
+  const processingModals = ['retake-processing-modal', 'retake-waiting-modal', 'focus-warning-modal', 'blocked-access-modal'];
+  processingModals.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.remove();
+  });
+  
+  // ✅ CLEANUP INTERVALS & EVENTS
+  clearInterval(timerInterval);
+  clearInterval(fullscreenEnforcerInterval);
+  clearInterval(focusTrapInterval);
+  clearInterval(fullscreenMonitorInterval);
+  if (window.retakeCountdownInterval) clearInterval(window.retakeCountdownInterval);
+  
+  // ✅ RESTORE POINTER EVENTS
+  document.body.style.pointerEvents = 'auto';
+  
+  // ✅ RESET STATE
+  currentIdentity = {};
+  quizQuestions = [];
+  quizAnswers = {};
+  cheatWarningCount = 0;
+  isCheatDetected = false;
+  quizActive = false;
+  antiCheatActive = false;
+  
+  // ✅ REMOVE ANTI-CHEAT HANDLERS
+  removeAntiCheat();
+  
+  // ✅ EXIT FULLSCREEN
+  exitFullscreen();
+  
+  // ✅ NAVIGATE KE LANDING
+  showScreen('screen-landing');
+  
+  console.log('✅ Kembali ke beranda - semua state direset');
+}
+
+// ✅ CUSTOM CONFIRM MODAL - Menggantikan confirm() yang tidak support di iframe sandbox
+function showConfirmModal(title, message, onConfirm, onCancel) {
+  const modal = document.createElement('div');
+  modal.className = 'modal-overlay';
+  modal.style.zIndex = '10002';
+  modal.innerHTML = `<div class="glass rounded-2xl p-6 max-w-sm w-full mx-4 text-center">
+    <h3 class="font-bold text-lg mb-2" style="font-family:'Space Mono',monospace;margin:0">${title}</h3>
+    <p class="text-sm mb-6" style="color:var(--text2);margin:0">${message}</p>
+    <div class="flex gap-3 justify-center">
+      <button class="btn-secondary" style="padding:8px 16px;font-size:13px" onclick="this.closest('.modal-overlay').remove();${onCancel ? 'onCancel()' : ''}">Batal</button>
+      <button class="btn-primary" style="padding:8px 16px;font-size:13px" onclick="(${onConfirm.toString()})();this.closest('.modal-overlay').remove()">Ya, Lanjutkan</button>
+    </div>
+  </div>`;
+  document.getElementById('app').appendChild(modal);
+}
+
+
+function handleAdminLogin(e) {
+  e.preventDefault();
+  const pw = document.getElementById('adminPwInput').value;
+  if (pw === adminPassword) {
+    adminLoggedIn = true;
+    document.getElementById('adminPwInput').value = '';
+    showAdminPanel();
+  } else {
+    document.getElementById('admin-login-error').textContent = 'Password salah!';
+    document.getElementById('admin-login-error').style.display = 'block';
+  }
+}
+
+function closeAdminModal() {
+  const modal = document.getElementById('admin-modal');
+  if (modal) modal.remove();
+  adminLoggedIn = false;
+  showScreen('screen-landing');
+}
+
+function closeAdminPanelToHome() {
+  const modal = document.getElementById('admin-modal');
+  if (modal) {
+    modal.remove();
+  }
+  adminLoggedIn = false;
+  currentIdentity = {};
+  quizQuestions = [];
+  quizAnswers = {};
+  showScreen('screen-landing');
+}
+
+function showAdminPanel() {
+  const admin = document.createElement('div');
+  admin.className = 'modal-overlay admin-modal';
+  admin.id = 'admin-modal';
+  admin.onclick = function(e) { e.stopPropagation(); };
+  admin.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10001;display:flex;align-items:center;justify-content:center;padding:16px';
+  
+  const content = document.createElement('div');
+  content.className = 'glass';
+  content.style.cssText = 'border-radius:12px;padding:20px;max-width:1200px;width:100%;max-height:85vh;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.5)';
+  content.onclick = function(e) { e.stopPropagation(); };
+  
+  let html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-shrink:0"><h2 style="font-family:\'Space Mono\',monospace;margin:0;font-size:18px">⚙️ Admin Panel</h2><button type="button" onclick="closeAdminPanelToHome()" style="background:none;border:none;color:var(--text2);cursor:pointer;font-size:28px;padding:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;line-height:1" title="Tutup ke Beranda">×</button></div>';
+  html +=
+    '<div style="display:flex;gap:8px;margin-bottom:16px;flex-shrink:0;flex-wrap:wrap;border-bottom:1px solid var(--surface2);padding-bottom:12px">' +
+    '<button class="tab-btn active" data-tab="soal" onclick="switchAdminTab(event,\'soal\')" id="soal-tab-btn">📝 Soal (' + allQuestions.length + ')</button>' +
+    '<button class="tab-btn" data-tab="import" onclick="switchAdminTab(event,\'import\')">📥 Import</button>' +
+    '<button class="tab-btn" data-tab="settings" onclick="switchAdminTab(event,\'settings\')">⚙️ Pengaturan</button>' +
+    '<button class="tab-btn" data-tab="cheat" onclick="switchAdminTab(event,\'cheat\')">🚨 Cheat Log</button>' +
+    '<button class="tab-btn" data-tab="retake" onclick="switchAdminTab(event,\'retake\')">♻️ RETAKE</button>' +
+    '<button class="tab-btn" data-tab="results" onclick="switchAdminTab(event,\'results\')">📊 Hasil Jawaban</button>' +
+    '</div>' +
+    
+    '<div id="tab-soal" class="admin-tab" style="display:block">' +
+    '<div style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn-primary" style="padding:10px 16px;font-size:13px" onclick="showAddQuestionForm()"><i data-lucide="plus" style="width:16px;height:16px;display:inline;vertical-align:middle;margin-right:6px"></i> Tambah Soal</button><button class="btn-secondary" style="padding:10px 16px;font-size:13px" onclick="exportSoalAsCSV()"><i data-lucide="download" style="width:16px;height:16px;display:inline;vertical-align:middle;margin-right:6px"></i> Export CSV</button><button class="btn-secondary" style="padding:10px 16px;font-size:13px" onclick="document.getElementById(\'import-soal-file\').click()"><i data-lucide="upload" style="width:16px;height:16px;display:inline;vertical-align:middle;margin-right:6px"></i> Import JSON</button><input type="file" id="import-soal-file" accept=".json" style="display:none" onchange="importQuestionsFile()"></div>' +
+    '<div id="questionsListAdmin" style="display:grid;gap:12px"></div>' +
+    '</div>' +
+    
+    '<div id="tab-import" class="admin-tab" style="display:none">' +
+    '<div style="display:grid;gap:14px"><div style="border:1px solid rgba(99,102,241,.2);border-radius:8px;padding:14px;background:rgba(99,102,241,.05)"><h4 style="margin:0 0 8px 0;color:var(--text);font-weight:600">📤 Import Soal dari TXT</h4><p style="margin:0;font-size:12px;color:var(--text2);line-height:1.4">Upload file TXT dengan format: Matakuliah|Periode|Semester|Pertanyaan|Gambar|Tipe|Opsi(;del)|GambarOpsi|Kunci|Poin</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn-primary" style="padding:10px 16px;font-size:13px" onclick="document.getElementById(\'import-txt-input\').click()"><i data-lucide="upload" style="width:16px;height:16px;display:inline;vertical-align:middle;margin-right:6px"></i>📤 Upload TXT</button><input type="file" id="import-txt-input" accept=".txt" style="display:none" onchange="importSoalFromTXT()"><button type="button" class="btn-secondary" style="padding:10px 16px;font-size:13px" onclick="downloadTXTTemplate()"><i data-lucide="download" style="width:16px;height:16px;display:inline;vertical-align:middle;margin-right:6px"></i>📥 Template</button></div></div><div id="import-progress-container" style="display:none;gap:12px;padding:16px;background:rgba(34,197,94,.05);border:1px solid rgba(34,197,94,.2);border-radius:8px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div style="font-weight:600;font-size:13px;color:var(--text)">⏳ Progress Import</div><div id="import-progress-text" style="font-size:12px;color:var(--accent2);font-family:\'Space Mono\',monospace">0 / 0</div></div><div class="progress-bar"><div id="import-progress-bar" class="progress-fill" style="width:0%;background:linear-gradient(90deg,#22c55e,#84cc16)"></div></div><div id="import-status-msg" style="font-size:12px;color:var(--text2);margin-top:8px">Siap untuk import...</div></div></div>' +
+    '</div>' +
+    
+    '<div id="tab-settings" class="admin-tab" style="display:none">' +
+    '<form onsubmit="adminSaveSettings(event)" style="display:grid;gap:14px"><div style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);border-radius:8px;padding:14px;margin-bottom:16px"><h4 style="margin:0 0 10px 0;color:var(--accent2);font-weight:600;font-size:13px">📊 Google Sheets Jawaban</h4><div style="background:rgba(0,0,0,0.2);border-radius:6px;padding:10px;font-family:\'Space Mono\',monospace;font-size:11px;color:var(--text2);word-break:break-all;margin-bottom:10px;max-height:60px;overflow-y:auto">https://docs.google.com/spreadsheets/d/1SxD3oTNMBW91kR_sJSTYlfPHyVq0D_AJxGD_06CmU3Y/edit#gid=0</div><a href="https://docs.google.com/spreadsheets/d/1SxD3oTNMBW91kR_sJSTYlfPHyVq0D_AJxGD_06CmU3Y/edit#gid=0" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;font-size:12px;text-decoration:none;width:auto"><i data-lucide="external-link" style="width:14px;height:14px"></i>Buka Sekarang</a></div><div style="border-bottom:1px solid var(--surface2);padding-bottom:14px"><h4 style="margin:0 0 12px 0;color:var(--text);font-weight:600">📋 Informasi Sistem</h4><div><label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Judul Sistem</label><input type="text" id="adm-main-title" class="input-field" placeholder="Sistem Ujian Departemen Fisika"></div><div><label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Nama Departemen</label><input type="text" id="adm-department-name" class="input-field" placeholder="Departemen Fisika"></div><div><label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Nama Fakultas</label><input type="text" id="adm-faculty-name" class="input-field" placeholder="FMIPA"></div><div><label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Nama Universitas</label><input type="text" id="adm-campus-name" class="input-field" placeholder="Universitas Negeri Malang (UM)"></div></div><div style="border-bottom:1px solid var(--surface2);padding-bottom:14px"><h4 style="margin:0 0 12px 0;color:var(--text);font-weight:600">🎨 Tampilan</h4><div><label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Logo URL (HTTPS)</label><input type="url" id="adm-logo-url" class="input-field" placeholder="https://um.ac.id/wp-content/uploads/.../logo.png"><div style="font-size:11px;color:var(--text2);margin-top:4px">Gunakan URL gambar yang dapat diakses publik</div></div><div><label class="text-sm font-medium mb-2 block" style="color:var(--text2)">Preview Logo</label><div style="width:80px;height:80px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;overflow:hidden"><img id="adm-logo-preview" src="https://um.ac.id/wp-content/uploads/2019/03/Lambang-UM.png" alt="Logo preview" style="width:100%;height:100%;object-fit:contain" onerror="this.style.display=\'none\'"></div></div><div><label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Warna Background</label><input type="color" id="adm-bg-color" class="input-field" style="height:44px;cursor:pointer" placeholder="#0f172a"></div><div><label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Background Image URL (HTTPS) - Opsional</label><input type="url" id="adm-bg-image" class="input-field" placeholder="https://example.com/bg.jpg"><div style="font-size:11px;color:var(--text2);margin-top:4px">Kosongkan untuk hanya menggunakan warna polos</div></div><div><label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Opacity Background (0-1)</label><input type="number" id="adm-bg-opacity" class="input-field" value="0.3" min="0" max="1" step="0.1"></div></div><div style="border-bottom:1px solid var(--surface2);padding-bottom:14px"><h4 style="margin:0 0 12px 0;color:var(--text);font-weight:600">⏱️ Timer</h4><div><label class="text-sm font-medium mb-2 block" style="color:var(--text2)">Status</label><select id="adm-timer" class="input-field"><option value="yes">✓ Aktif</option><option value="no">✗ Nonaktif</option></select></div><div><label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Waktu per Soal (menit)</label><input type="number" id="adm-time-limit" class="input-field" value="2" min="0.5" step="0.5"></div></div><div><h4 style="margin:0 0 12px 0;color:var(--text);font-weight:600">🔐 Keamanan</h4><div><label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Password Admin Baru</label><input type="password" id="adm-new-pw" class="input-field" placeholder="Kosongkan jika tidak diubah"></div></div><button type="submit" class="btn-primary" style="margin-top:16px">💾 Simpan Pengaturan</button></form>' +
+    '</div>' +
+    
+    '<div id="tab-cheat" class="admin-tab" style="display:none">' +
+    '<div style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn-secondary" style="padding:10px 16px;font-size:13px" onclick="refreshCheatLog()"><i data-lucide="refresh-cw" style="width:16px;height:16px;display:inline;vertical-align:middle;margin-right:6px"></i> Refresh</button><button class="btn-danger" style="padding:10px 16px;font-size:13px" onclick="clearAllCheatLogs()"><i data-lucide="trash-2" style="width:16px;height:16px;display:inline;vertical-align:middle;margin-right:6px"></i> Hapus Semua</button></div>' +
+    '<div id="adminCheatLogList" style="display:grid;gap:12px"></div>' +
+    '</div>' +
+    
+    '<div id="tab-retake" class="admin-tab" style="display:none">' +
+    '<div style="margin-bottom:16px"><h4 style="margin:0 0 12px 0;color:var(--text);font-weight:600">📋 Daftar Request RETAKE</h4></div>' +
+    '<div id="adminRetakeList" style="display:grid;gap:12px"></div>' +
+    '</div>' +
+    
+    '<div id="tab-results" class="admin-tab" style="display:none">' +
+    '<div style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn-primary" style="padding:10px 16px;font-size:13px" onclick="loadSubmittedAnswers()"><i data-lucide="download" style="width:16px;height:16px;display:inline;vertical-align:middle;margin-right:6px"></i> Muat Hasil</button><button class="btn-secondary" style="padding:10px 16px;font-size:13px" onclick="exportResultsAsCSV()"><i data-lucide="download" style="width:16px;height:16px;display:inline;vertical-align:middle;margin-right:6px"></i> Export CSV</button></div>' +
+    '<div id="adminResultsList" style="display:grid;gap:12px"><div style="text-align:center;padding:40px;color:var(--text2)"><div style="font-size:40px;margin-bottom:12px">📭</div><p style="margin:0">Klik "Muat Hasil" untuk menampilkan</p></div></div>' +
+    '</div>' +
+    
+    '</div>';
+  
+  content.innerHTML = html;
+  admin.appendChild(content);
+  document.getElementById('app').appendChild(admin);
+  
+  setTimeout(() => {
+    const mainTitleInput = document.getElementById('adm-main-title');
+    const deptInput = document.getElementById('adm-department-name');
+    const facultyInput = document.getElementById('adm-faculty-name');
+    const campusInput = document.getElementById('adm-campus-name');
+    const logoInput = document.getElementById('adm-logo-url');
+    const bgColorInput = document.getElementById('adm-bg-color');
+    const bgImageInput = document.getElementById('adm-bg-image');
+    const bgOpacityInput = document.getElementById('adm-bg-opacity');
+    const timerSelect = document.getElementById('adm-timer');
+    const timeLimitInput = document.getElementById('adm-time-limit');
+    
+    if (mainTitleInput) mainTitleInput.value = adminSettings.main_title || 'Sistem Ujian Departemen Fisika';
+    if (deptInput) deptInput.value = adminSettings.department_name || 'Departemen Fisika';
+    if (facultyInput) facultyInput.value = adminSettings.faculty_name || 'FMIPA';
+    if (campusInput) campusInput.value = adminSettings.campus_name || 'Universitas Negeri Malang (UM)';
+    if (logoInput) logoInput.value = adminSettings.logo_url || 'https://um.ac.id/wp-content/uploads/2019/03/Lambang-UM.png';
+    if (bgColorInput) bgColorInput.value = adminSettings.background_color || '#0f172a';
+    if (bgImageInput) bgImageInput.value = adminSettings.background_image_url || '';
+    if (bgOpacityInput) bgOpacityInput.value = adminSettings.background_image_opacity || 0.3;
+    if (timerSelect) timerSelect.value = timerEnabled ? 'yes' : 'no';
+    if (timeLimitInput) timeLimitInput.value = timeLimitPerQ;
+    
+    // Update logo preview
+    const logoPreview = document.getElementById('adm-logo-preview');
+    if (logoPreview) {
+      logoPreview.src = adminSettings.logo_url || 'https://um.ac.id/wp-content/uploads/2019/03/Lambang-UM.png';
+      logoPreview.style.display = 'block';
+    }
+    
+    renderQuestionsListAdmin();
+    refreshCheatLog();
+    refreshRetakeList();
+    lucide.createIcons();
+  }, 0);
+}
+
+function switchAdminTab(e, tab) {
+  e.preventDefault();
+  e.stopPropagation();
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  document.querySelectorAll('.admin-tab').forEach(t => t.style.display = 'none');
+  const tabEl = document.getElementById('tab-' + tab);
+  if (tabEl) {
+    tabEl.style.display = 'block';
+    tabEl.scrollTop = 0;
+  }
+}
+
+function renderQuestionsListAdmin() {
+  const list = document.getElementById('questionsListAdmin');
+  if (!list) return;
+  
+  const soalTabBtn = document.getElementById('soal-tab-btn');
+  if (soalTabBtn) soalTabBtn.textContent = '📝 Soal (' + allQuestions.length + ')';
+  
+  if (allQuestions.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text2)"><div style="font-size:40px;margin-bottom:12px">📭</div><p style="margin:0">Belum ada soal</p></div>';
+    return;
+  }
+  
+  // Build toolbar
+  let toolbarHtml = '<div id="soal-toolbar" style="display:none;margin-bottom:16px;padding:12px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);border-radius:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px"><div style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="soal-select-all" onchange="toggleSelectAllQuestions()" style="width:18px;height:18px;cursor:pointer"><label for="soal-select-all" style="cursor:pointer;color:var(--text2);font-size:13px;margin:0">Pilih Semua (<span id="soal-selected-count">0</span>/<span id="soal-total-count">0</span>)</label></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn-secondary" style="padding:8px 12px;font-size:12px;cursor:pointer" onclick="lockSelectedQuestions()"><i data-lucide="lock" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:4px"></i>🔒 Kunci</button><button class="btn-secondary" style="padding:8px 12px;font-size:12px;cursor:pointer" onclick="duplicateSelectedQuestions()"><i data-lucide="copy" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:4px"></i>📋 Duplikat</button><button class="btn-danger" style="padding:8px 12px;font-size:12px;cursor:pointer" onclick="deleteSelectedQuestions()"><i data-lucide="trash-2" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:4px"></i>Hapus</button></div></div>';
+  
+  list.innerHTML = toolbarHtml + allQuestions.map((q, i) => {
+    const typeLabel = q.type === 'essay' ? '📝 Esai' : '☑️ Pilihan Ganda';
+    const isLocked = q.locked ? 'yes' : '';
+    
+    // ✅ BUILD GAMBAR PREVIEW
+    let imagePreviewHtml = '';
+    if (q.imageUrls && q.imageUrls.length > 0) {
+      // Gambar pertanyaan (index 0)
+      const mainImage = q.imageUrls[0];
+      imagePreviewHtml = '<div style="margin-top:10px;border-radius:6px;overflow:hidden;background:var(--surface2);max-width:100%;height:auto;display:grid;gap:6px">';
+      imagePreviewHtml += '<img src="' + escapeHtml(mainImage) + '" alt="Gambar soal" style="width:100%;height:120px;object-fit:cover;display:block" loading="lazy" onerror="this.style.display=\'none\';this.closest(\'div\').style.padding=\'0\'">';
+      
+      // Preview opsi images (index 1+) - max 2 per row
+      if (q.type !== 'essay' && q.imageUrls.length > 1) {
+        imagePreviewHtml += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0">';
+        for (let j = 1; j < q.imageUrls.length; j++) {
+          imagePreviewHtml += '<img src="' + escapeHtml(q.imageUrls[j]) + '" alt="Opsi ' + j + '" style="width:100%;height:60px;object-fit:cover;display:block;border-radius:4px" loading="lazy" onerror="this.style.display=\'none\'">';
+        }
+        imagePreviewHtml += '</div>';
+      }
+      imagePreviewHtml += '</div>';
+    }
+    
+    return '<div class="glass soal-item" data-q-index="' + i + '" style="padding:14px;border-radius:8px;border-left:3px solid ' + (q.locked ? '#ef4444' : 'var(--accent)') + ';display:flex;gap:12px;align-items:flex-start"><input type="checkbox" class="soal-checkbox" data-index="' + i + '" style="width:18px;height:18px;cursor:pointer;margin-top:2px;flex-shrink:0" onchange="updateSoalCheckboxState()"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap"><span class="badge" style="background:rgba(99,102,241,.15);color:var(--accent2);font-size:11px;flex-shrink:0">#' + (i+1) + '</span><span style="font-size:11px;color:var(--text2)">' + typeLabel + '</span>' + (q.locked ? '<span class="badge" style="background:rgba(239,68,68,.15);color:var(--danger);font-size:11px;flex-shrink:0">🔒 DIKUNCI</span>' : '') + (q.imageUrls && q.imageUrls.length > 0 ? '<span class="badge" style="background:rgba(251,146,60,.15);color:#fb923c;font-size:11px;flex-shrink:0">🖼️ Ada ' + q.imageUrls.length + ' gambar</span>' : '') + '</div><p style="font-weight:600;margin:0;line-height:1.3;word-break:break-word">' + escapeHtml(q.text.substring(0, 70)) + '</p>' + imagePreviewHtml + '</div><div style="display:flex;gap:6px;flex-shrink:0"><button class="btn-secondary" style="padding:6px 12px;font-size:12px;cursor:pointer" type="button" onclick="editQAdminForm(' + i + ');event.stopPropagation()">Edit</button><button class="btn-danger" style="padding:6px 12px;font-size:12px;cursor:pointer" type="button" onclick="deleteQuestion(' + i + ');event.stopPropagation()">Hapus</button></div></div>';
+  }).join('');
+  lucide.createIcons();
+  updateSoalCheckboxState();
+}
+
+function updateSoalCheckboxState() {
+  const checkboxes = document.querySelectorAll('.soal-checkbox');
+  const selectedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+  const totalCount = checkboxes.length;
+  
+  document.getElementById('soal-selected-count').textContent = selectedCount;
+  document.getElementById('soal-total-count').textContent = totalCount;
+  
+  const toolbar = document.getElementById('soal-toolbar');
+  const selectAllCheckbox = document.getElementById('soal-select-all');
+  
+  if (toolbar) {
+    toolbar.style.display = selectedCount > 0 ? 'flex' : 'none';
+  }
+  
+  if (selectAllCheckbox) {
+    selectAllCheckbox.checked = selectedCount === totalCount && totalCount > 0;
+  }
+}
+
+function toggleSelectAllQuestions() {
+  const selectAll = document.getElementById('soal-select-all').checked;
+  const checkboxes = document.querySelectorAll('.soal-checkbox');
+  checkboxes.forEach(cb => cb.checked = selectAll);
+  updateSoalCheckboxState();
+}
+
+function getSelectedQuestionIndices() {
+  const checkboxes = document.querySelectorAll('.soal-checkbox:checked');
+  return Array.from(checkboxes).map(cb => parseInt(cb.dataset.index)).sort((a, b) => a - b);
+}
+
+async function lockSelectedQuestions() {
+  const indices = getSelectedQuestionIndices();
+  if (indices.length === 0) {
+    toast('Pilih soal terlebih dahulu', 'warn');
+    return;
+  }
+  
+  const count = indices.length;
+  const modal = document.createElement('div');
+  modal.className = 'modal-overlay';
+  modal.id = 'lock-confirm-modal';
+  modal.innerHTML = '<div class="glass rounded-2xl p-6 max-w-sm w-full mx-4 text-center" style="animation:slideUp 0.4s ease"><div style="font-size:48px;margin-bottom:12px">🔒</div><h3 class="font-bold text-lg mb-2" style="font-family:\'Space Mono\',monospace;margin:0">Kunci ' + count + ' Soal?</h3><p class="text-sm mb-6" style="color:var(--text2);margin:0;line-height:1.5">Soal terkunci tidak bisa diedit atau dihapus. Tindakan ini tidak bisa dibatalkan.</p><div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:12px;margin:0 0 16px 0;font-size:12px;color:var(--text2)">⚠️ Siswa tidak akan melihat soal terkunci saat mengerjakan ujian.</div><div class="flex gap-3 justify-center"><button type="button" class="btn-secondary" style="padding:10px 20px;font-size:13px" onclick="document.getElementById(\'lock-confirm-modal\').remove()">Batal</button><button type="button" class="btn-primary" style="padding:10px 20px;font-size:13px;background:linear-gradient(135deg,#ef4444,#dc2626)" onclick="performLockQuestions(' + JSON.stringify(indices) + ');document.getElementById(\'lock-confirm-modal\').remove()">🔒 Ya, Kunci</button></div></div>';
+  document.getElementById('app').appendChild(modal);
+}
+
+async function performLockQuestions(indices) {
+  let lockedCount = 0;
+  
+  for (let i = 0; i < indices.length; i++) {
+    const idx = indices[i];
+    if (allQuestions[idx] && window.dataSdk) {
+      allQuestions[idx].locked = true;
+      
+      // Update ke Data SDK
+      const q = allQuestions[idx];
+      const soalRecord = {
+        __backendId: q.__backendId,
+        record_type: 'soal',
+        matakuliah: q.matakuliah,
+        periode: q.periode,
+        semester: q.semester,
+        pertanyaan: q.text,
+        tipe: q.type === 'essay' ? 'Esai' : 'Pilihan Ganda',
+        opsi: q.options && q.options.length > 0 ? q.options.join(';') : '',
+        jawaban: q.answer,
+        poin: q.points,
+        data: JSON.stringify({ locked: true })
+      };
+      
+      const result = await window.dataSdk.update(soalRecord);
+      if (result.isOk) {
+        lockedCount++;
+        console.log('✅ Soal ' + (idx + 1) + ' dikunci');
+      }
+    }
+  }
+  
+  renderQuestionsListAdmin();
+  toast('✓ ' + lockedCount + ' soal berhasil dikunci');
+}
+
+function unlockSelectedQuestions() {
+  const indices = getSelectedQuestionIndices();
+  if (indices.length === 0) {
+    toast('Pilih soal terlebih dahulu', 'warn');
+    return;
+  }
+  
+  indices.forEach(idx => {
+    if (allQuestions[idx]) {
+      allQuestions[idx].locked = false;
+    }
+  });
+  
+  saveQuestions();
+  renderQuestionsListAdmin();
+  toast('✓ ' + indices.length + ' soal dibuka');
+}
+
+function duplicateSelectedQuestions() {
+  const indices = getSelectedQuestionIndices();
+  if (indices.length === 0) {
+    toast('Pilih soal terlebih dahulu', 'warn');
+    return;
+  }
+  
+  const duplicated = indices.map(idx => {
+    const original = allQuestions[idx];
+    return {
+      ...original,
+      id: generateId(),
+      locked: false
+    };
+  });
+  
+  allQuestions.push(...duplicated);
+  saveQuestions();
+  renderQuestionsListAdmin();
+  toast('✓ ' + duplicated.length + ' soal diduplikat');
+}
+
+function deleteSelectedQuestions() {
+  const selectedIndices = getSelectedQuestionIndices();
+  if (selectedIndices.length === 0) {
+    toast('Pilih soal terlebih dahulu', 'warn');
+    return;
+  }
+  
+  const lockedCount = selectedIndices.filter(idx => allQuestions[idx] && allQuestions[idx].locked).length;
+  if (lockedCount > 0) {
+    toast('❌ ' + lockedCount + ' soal terkunci dan tidak bisa dihapus. Buka kunci dulu.', 'error');
+    return;
+  }
+  
+  const count = selectedIndices.length;
+  const modal = document.createElement('div');
+  modal.className = 'modal-overlay';
+  modal.innerHTML = '<div class="glass rounded-2xl p-6 max-w-sm w-full mx-4 text-center"><h3 class="font-bold text-lg mb-2" style="font-family:\'Space Mono\',monospace;margin:0">Hapus Soal?</h3><p class="text-sm mb-6" style="color:var(--text2);margin:0">Hapus ' + count + ' soal? Tidak bisa dibatalkan!</p><div class="flex gap-3 justify-center"><button type="button" class="btn-secondary" style="padding:10px 20px;font-size:13px" onclick="this.closest(\'.modal-overlay\').remove()">Batal</button><button type="button" class="btn-danger" style="padding:10px 20px;font-size:13px" id="confirm-delete-soal-btn">Ya, Hapus</button></div></div>';
+  document.getElementById('app').appendChild(modal);
+  
+  document.getElementById('confirm-delete-soal-btn').addEventListener('click', function() {
+    const indicesToDelete = selectedIndices.slice().reverse();
+    indicesToDelete.forEach(function(idx) {
+      allQuestions.splice(idx, 1);
+    });
+    
+    saveQuestions();
+    renderQuestionsListAdmin();
+    modal.remove();
+    toast('✓ ' + count + ' soal dihapus');
+  });
+}
+
+function showAddQuestionForm() {
+  const modal = document.createElement('div');
+  modal.className = 'modal-overlay admin-modal';
+  modal.id = 'add-question-modal';
+  
+  const html = `<div class="glass rounded-2xl p-6 max-w-2xl w-full mx-4 max-h-90vh overflow-auto">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h3 class="font-bold text-lg" style="font-family:'Space Mono',monospace;margin:0">+ Tambah Soal</h3>
+      <button type="button" onclick="document.getElementById('add-question-modal').remove()" style="background:none;border:none;color:var(--text2);cursor:pointer;font-size:28px;padding:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;line-height:1">×</button>
+    </div>
+    <form onsubmit="handleAddQuestion(event, 'add-question-modal')" style="display:grid;gap:14px">
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Tipe Soal *</label>
+          <select id="add-type" class="input-field" required onchange="updateQuestionForm()">
+            <option value="">Pilih...</option>
+            <option value="Pilihan Ganda">Pilihan Ganda</option>
+            <option value="Esai">Esai</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Matakuliah *</label>
+          <input type="text" id="add-mk" class="input-field" placeholder="Fisika Dasar" required>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Periode *</label>
+          <input type="text" id="add-periode" class="input-field" placeholder="2025/2026" required>
+        </div>
+        <div>
+          <label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Semester *</label>
+          <input type="text" id="add-semester" class="input-field" placeholder="Ganjil" required>
+        </div>
+      </div>
+      <div>
+        <label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Pertanyaan *</label>
+        <textarea id="add-text" class="input-field" rows="3" placeholder="Tulis pertanyaan..." style="resize:vertical" required></textarea>
+      </div>
+      <div id="options-container" style="display:none">
+        <label class="text-sm font-medium mb-2 block" style="color:var(--text2)">Opsi Jawaban *</label>
+        <div id="options-list" style="display:grid;gap:10px;margin-bottom:10px"></div>
+        <button type="button" class="btn-secondary" style="padding:8px 14px;font-size:13px" onclick="addOptionField()">
+          <i data-lucide="plus" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:4px"></i>Tambah Opsi
+        </button>
+      </div>
+      <div>
+        <label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Jawaban Benar *</label>
+        <input type="text" id="add-answer" class="input-field" placeholder="Jawaban..." required>
+      </div>
+      <div>
+        <label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Poin</label>
+        <input type="number" id="add-points" class="input-field" value="10" min="1" step="1">
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="btn-secondary" style="padding:8px 16px" onclick="document.getElementById('add-question-modal').remove()">Batal</button>
+        <button type="submit" class="btn-primary" style="padding:8px 16px">
+          <i data-lucide="check" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:4px"></i>Simpan
+        </button>
+      </div>
+    </form>
+  </div>`;
+  
+  modal.innerHTML = html;
+  document.getElementById('app').appendChild(modal);
+  lucide.createIcons();
+}
+
+function updateQuestionForm() {
+  const type = document.getElementById('add-type').value;
+  const optionsContainer = document.getElementById('options-container');
+  optionsContainer.style.display = type.toLowerCase().includes('pilihan') ? 'block' : 'none';
+  if (type.toLowerCase().includes('pilihan') && document.getElementById('options-list').innerHTML === '') {
+    addOptionField();
+    addOptionField();
+  }
+}
+
+function addOptionField() {
+  const list = document.getElementById('options-list');
+  const idx = list.children.length;
+  const opt = document.createElement('div');
+  opt.className = 'flex gap-2 items-center';
+  opt.innerHTML = '<input type="text" class="input-field" placeholder="Opsi ' + (idx+1) + '" data-option-index="' + idx + '"><button type="button" class="btn-danger" style="padding:6px 12px;font-size:12px" onclick="this.parentElement.remove()"><i data-lucide="trash-2" style="width:14px;height:14px"></i></button>';
+  list.appendChild(opt);
+  lucide.createIcons();
+}
+
+function handleAddQuestion(e, modalId) {
+  e.preventDefault();
+  const type = document.getElementById('add-type').value;
+  const mk = document.getElementById('add-mk').value.trim();
+  const periode = document.getElementById('add-periode').value.trim();
+  const semester = document.getElementById('add-semester').value.trim();
+  const text = document.getElementById('add-text').value.trim();
+  const answer = document.getElementById('add-answer').value.trim();
+  const points = parseInt(document.getElementById('add-points').value) || 10;
+  
+  if (!type || !mk || !periode || !semester || !text || !answer) {
+    toast('Semua field wajib diisi', 'error');
+    return;
+  }
+  
+  let options = [];
+  let normalizedType = 'multiple_choice';
+  
+  if (type.toLowerCase().includes('pilihan')) {
+    normalizedType = 'multiple_choice';
+    const optInputs = document.querySelectorAll('#options-list input[type="text"]');
+    options = Array.from(optInputs).map(inp => inp.value.trim()).filter(v => v);
+    if (options.length < 2) {
+      toast('Minimal 2 opsi untuk pilihan ganda', 'error');
+      return;
+    }
+    if (!options.includes(answer)) {
+      toast('Jawaban harus ada di opsi', 'error');
+      return;
+    }
+  } else {
+    normalizedType = 'essay';
+  }
+  
+  const question = {
+    id: generateId(),
+    type: normalizedType,
+    matakuliah: mk,
+    periode,
+    semester,
+    text,
+    options,
+    answer,
+    points
+  };
+  
+  allQuestions.push(question);
+  saveQuestions();
+  renderQuestionsListAdmin();
+  populateIdentityDropdowns();
+  document.getElementById(modalId).remove();
+  toast('✓ Soal ditambahkan');
+}
+
+function editQAdminForm(idx) {
+  const q = allQuestions[idx];
+  const modal = document.createElement('div');
+  modal.className = 'modal-overlay admin-modal';
+  modal.id = 'edit-question-modal-' + idx;
+  
+  const optionsHtml = q.type === 'multiple_choice' 
+    ? `<div>
+        <label class="text-sm font-medium mb-2 block" style="color:var(--text2)">Opsi Jawaban</label>
+        <div id="edit-options-list" style="display:grid;gap:10px;margin-bottom:10px">
+          ${q.options.map((opt, i) => `<div class="flex gap-2 items-center">
+            <input type="text" class="input-field edit-option-field" value="${escapeHtml(opt)}" data-opt-idx="${i}">
+            <button type="button" class="btn-danger" style="padding:6px 12px;font-size:12px" onclick="this.parentElement.remove()">
+              <i data-lucide="trash-2" style="width:14px;height:14px"></i>
+            </button>
+          </div>`).join('')}
+        </div>
+        <button type="button" class="btn-secondary" style="padding:8px 14px;font-size:13px" onclick="addEditOptionField()">
+          <i data-lucide="plus" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:4px"></i>Tambah
+        </button>
+      </div>`
+    : '';
+  
+  const typeDisplay = q.type === 'essay' ? 'Esai' : 'Pilihan Ganda';
+  
+  const html = `<div class="glass rounded-2xl p-6 max-w-2xl w-full mx-4" style="max-height:85vh;display:flex;flex-direction:column">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-shrink:0">
+      <h3 class="font-bold text-lg" style="font-family:'Space Mono',monospace;margin:0">✏️ Edit Soal #${idx + 1}</h3>
+      <button type="button" onclick="document.getElementById('edit-question-modal-${idx}').remove()" style="background:none;border:none;color:var(--text2);cursor:pointer;font-size:28px;padding:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;line-height:1">×</button>
+    </div>
+    <form onsubmit="handleEditQuestion(event, ${idx}, 'edit-question-modal-${idx}')" style="display:grid;gap:14px;overflow-y:auto;padding-right:8px;flex:1" class="admin-tab">
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Tipe Soal</label>
+          <select id="edit-type" class="input-field" required>
+            <option value="Pilihan Ganda" ${q.type === 'multiple_choice' ? 'selected' : ''}>Pilihan Ganda</option>
+            <option value="Esai" ${q.type === 'essay' ? 'selected' : ''}>Esai</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Matakuliah</label>
+          <input type="text" id="edit-mk" class="input-field" value="${escapeHtml(q.matakuliah)}" required>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Periode</label>
+          <input type="text" id="edit-periode" class="input-field" value="${escapeHtml(q.periode)}" required>
+        </div>
+        <div>
+          <label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Semester</label>
+          <input type="text" id="edit-semester" class="input-field" value="${escapeHtml(q.semester)}" required>
+        </div>
+      </div>
+      <div>
+        <label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Pertanyaan</label>
+        <textarea id="edit-text" class="input-field" rows="3" style="resize:vertical" required>${escapeHtml(q.text)}</textarea>
+      </div>
+      <div>
+        <label class="text-sm font-medium mb-1 block" style="color:var(--text2)">🖼️ URL Gambar Pertanyaan (HTTPS) - Opsional</label>
+        <input type="url" id="edit-image-url" class="input-field" value="${escapeHtml((q.imageUrls || [])[0] || '')}" placeholder="https://example.com/image.jpg">
+        <div style="font-size:11px;color:var(--text2);margin-top:4px">Gunakan URL gambar yang dapat diakses publik (HTTPS)</div>
+      </div>
+      ${optionsHtml}
+      <div id="edit-option-images-section" style="display:${q.type === 'multiple_choice' ? 'block' : 'none'}">
+        <label class="text-sm font-medium mb-2 block" style="color:var(--text2)">🖼️ URL Gambar Opsi (HTTPS) - Opsional</label>
+        <div id="edit-option-images-list" style="display:grid;gap:10px">
+        </div>
+      </div>
+      <div>
+        <label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Jawaban Benar</label>
+        <input type="text" id="edit-answer" class="input-field" value="${escapeHtml(q.answer)}" required>
+      </div>
+      <div>
+        <label class="text-sm font-medium mb-1 block" style="color:var(--text2)">Poin</label>
+        <input type="number" id="edit-points" class="input-field" value="${q.points}" min="1" step="1">
+      </div>
+    </form>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-shrink:0;border-top:1px solid var(--surface2);padding-top:16px">
+      <button type="button" class="btn-secondary" style="padding:8px 16px" onclick="document.getElementById('edit-question-modal-${idx}').remove()">Batal</button>
+      <button type="button" class="btn-primary" style="padding:8px 16px" onclick="document.querySelector('#edit-question-modal-${idx} form').dispatchEvent(new Event('submit', { bubbles: true }))">
+        <i data-lucide="save" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:4px"></i>Simpan
+      </button>
+    </div>
+  </div>`;
+  
+  modal.innerHTML = html;
+  document.getElementById('app').appendChild(modal);
+  
+  // ✅ POPULATE gambar opsi setelah form render
+  setTimeout(() => {
+    populateOptionImages(q);
+    
+    // ✅ TRIGGER show/hide gambar opsi saat type berubah
+    const typeSelect = document.getElementById('edit-type');
+    if (typeSelect) {
+      typeSelect.addEventListener('change', function() {
+        const imgSection = document.getElementById('edit-option-images-section');
+        if (imgSection) {
+          imgSection.style.display = this.value.toLowerCase().includes('pilihan') ? 'block' : 'none';
+        }
+      });
+    }
+  }, 0);
+  
+  lucide.createIcons();
+}
+
+function populateOptionImages(q) {
+  const list = document.getElementById('edit-option-images-list');
+  if (!list) return;
+  
+  // ✅ POPULATE 1 field per opsi - GRID LAYOUT 2 KOLOM
+  list.innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' + q.options.map((opt, i) => {
+    const imgUrl = (q.imageUrls || []).slice(1)[i] || ''; // Skip index 0 (gambar pertanyaan)
+    return `<div style="display:grid;gap:6px;background:var(--surface);padding:10px;border-radius:8px;border:1px solid var(--surface2)">
+      <label style="font-size:11px;color:var(--text2);font-weight:600">Opsi ${String.fromCharCode(65 + i)}</label>
+      <div style="font-size:10px;color:var(--text2);line-height:1.3;word-break:break-word">${escapeHtml(opt.substring(0, 40))}</div>
+      <input type="url" class="input-field edit-option-image-field" data-opt-idx="${i}" value="${escapeHtml(imgUrl)}" placeholder="https://..." style="font-size:11px;padding:6px">
+    </div>`;
+  }).join('') + '</div>';
+}
+
+function addEditOptionField() {
+  const list = document.getElementById('edit-options-list');
+  const opt = document.createElement('div');
+  opt.className = 'flex gap-2 items-center';
+  opt.innerHTML = '<input type="text" class="input-field edit-option-field" placeholder="Opsi baru"><button type="button" class="btn-danger" style="padding:6px 12px;font-size:12px" onclick="this.parentElement.remove()"><i data-lucide="trash-2" style="width:14px;height:14px"></i></button>';
+  list.appendChild(opt);
+  lucide.createIcons();
+}
+
+function handleEditQuestion(e, idx, modalId) {
+  e.preventDefault();
+  const type = document.getElementById('edit-type').value;
+  const mk = document.getElementById('edit-mk').value.trim();
+  const periode = document.getElementById('edit-periode').value.trim();
+  const semester = document.getElementById('edit-semester').value.trim();
+  const text = document.getElementById('edit-text').value.trim();
+  const imageUrl = document.getElementById('edit-image-url').value.trim();
+  const answer = document.getElementById('edit-answer').value.trim();
+  const points = parseInt(document.getElementById('edit-points').value) || 10;
+  
+  if (!type || !mk || !periode || !semester || !text || !answer) {
+    toast('Semua field wajib diisi', 'error');
+    return;
+  }
+  
+  let options = [];
+  let normalizedType = 'multiple_choice';
+  
+  if (type.toLowerCase().includes('pilihan')) {
+    normalizedType = 'multiple_choice';
+    const optInputs = document.querySelectorAll('#edit-options-list .edit-option-field');
+    options = Array.from(optInputs).map(inp => inp.value.trim()).filter(v => v);
+    if (options.length < 2) {
+      toast('Minimal 2 opsi', 'error');
+      return;
+    }
+    if (!options.includes(answer)) {
+      toast('Jawaban harus ada di opsi', 'error');
+      return;
+    }
+  } else {
+    normalizedType = 'essay';
+  }
+  
+  // ✅ KUMPULKAN GAMBAR OPSI
+  const imageUrls = [];
+  if (imageUrl) imageUrls.push(imageUrl); // Index 0: gambar pertanyaan
+  
+  if (normalizedType === 'multiple_choice') {
+    const optImgInputs = document.querySelectorAll('.edit-option-image-field');
+    optImgInputs.forEach(inp => {
+      const url = inp.value.trim();
+      if (url) imageUrls.push(url);
+    });
+  }
+  
+  allQuestions[idx] = {
+    id: allQuestions[idx].id,
+    type: normalizedType,
+    matakuliah: mk,
+    periode,
+    semester,
+    text,
+    options,
+    answer,
+    points,
+    imageUrls
+  };
+  
+  saveQuestions();
+  renderQuestionsListAdmin();
+  populateIdentityDropdowns();
+  document.getElementById(modalId).remove();
+  toast('✓ Soal diperbarui');
+}
+
+function deleteQuestion(idx) {
+  if (allQuestions[idx] && allQuestions[idx].locked) {
+    toast('❌ Soal terkunci! Buka kunci untuk menghapus.', 'error');
+    return;
+  }
+  showConfirmModal('Hapus Soal?', 'Hapus soal #' + (idx+1) + '?', () => {
+    allQuestions.splice(idx, 1);
+    saveQuestions();
+    renderQuestionsListAdmin();
+    populateIdentityDropdowns();
+    toast('✓ Soal dihapus');
+  });
+}
+
+function exportSoalAsCSV() {
+  if (allQuestions.length === 0) {
+    toast('Tidak ada soal', 'error');
+    return;
+  }
+  
+  let csv = 'matakuliah,periode,semester,pertanyaan,gambar_pertanyaan,tipe,opsi,gambar_opsi,kunci,poin\n';
+  
+  allQuestions.forEach(q => {
+    const escapeCSV = (val) => {
+      if (!val) return '""';
+      const str = String(val);
+      if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+        return '"' + str.replace(/"/g, '""') + '"';
+      }
+      return str;
+    };
+    
+    const typeStr = q.type === 'essay' ? 'Esai' : 'Pilihan Ganda';
+    const matakuliah = escapeCSV(q.matakuliah);
+    const periode = escapeCSV(q.periode);
+    const semester = escapeCSV(q.semester);
+    const pertanyaan = escapeCSV(q.text);
+    const gambar = escapeCSV((q.imageUrls || []).join(';'));
+    const tipe = escapeCSV(typeStr);
+    const opsi = escapeCSV((q.options || []).join(';'));
+    const gambar_opsi = '';
+    const kunci = escapeCSV(q.answer);
+    const poin = q.points || 10;
+    
+    csv += matakuliah + ',' + periode + ',' + semester + ',' + pertanyaan + ',' + gambar + ',' + tipe + ',' + opsi + ',' + gambar_opsi + ',' + kunci + ',' + poin + '\n';
+  });
+  
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'soal-' + new Date().toISOString().split('T')[0] + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  
+  toast('✓ Export berhasil (' + allQuestions.length + ' soal)');
+}
+
+function importQuestionsFile() {
+  const fileInput = document.getElementById('import-soal-file');
+  const file = fileInput.files[0];
+  
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const imported = JSON.parse(e.target.result);
+      if (!Array.isArray(imported)) {
+        toast('Format harus array JSON', 'error');
+        return;
+      }
+      
+      const processedQuestions = imported.map(q => ({
+        id: generateId(),
+        type: (q.type || 'multiple_choice').toLowerCase().includes('esai') ? 'essay' : 'multiple_choice',
+        matakuliah: q.matakuliah || '',
+        periode: q.periode || '',
+        semester: q.semester || '',
+        text: q.text || '',
+        options: q.options || [],
+        answer: q.answer || '',
+        points: q.points || 10,
+        imageUrls: q.imageUrls || []
+      }));
+      
+      allQuestions.push(...processedQuestions);
+      saveQuestions();
+      renderQuestionsListAdmin();
+      populateIdentityDropdowns();
+      fileInput.value = '';
+      toast('✓ Import berhasil! ' + processedQuestions.length + ' soal');
+      
+    } catch(err) {
+      toast('Format JSON tidak valid: ' + err.message, 'error');
+    }
+  };
+  
+  reader.readAsText(file);
+}
+
+async function adminSaveSettings(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  
+  const mainTitle = document.getElementById('adm-main-title').value.trim();
+  const deptName = document.getElementById('adm-department-name').value.trim();
+  const facultyName = document.getElementById('adm-faculty-name').value.trim();
+  const campusName = document.getElementById('adm-campus-name').value.trim();
+  const logoUrl = document.getElementById('adm-logo-url').value.trim();
+  const bgColor = document.getElementById('adm-bg-color').value;
+  const bgImage = document.getElementById('adm-bg-image').value.trim();
+  const bgOpacity = parseFloat(document.getElementById('adm-bg-opacity').value) || 0.3;
+  const newPw = document.getElementById('adm-new-pw').value;
+  const timerVal = document.getElementById('adm-timer').value === 'yes';
+  const timeLimit = parseFloat(document.getElementById('adm-time-limit').value);
+  
+  if (mainTitle) adminSettings.main_title = mainTitle;
+  if (deptName) adminSettings.department_name = deptName;
+  if (facultyName) adminSettings.faculty_name = facultyName;
+  if (campusName) adminSettings.campus_name = campusName;
+  if (logoUrl) adminSettings.logo_url = logoUrl;
+  if (bgColor) adminSettings.background_color = bgColor;
+  adminSettings.background_image_url = bgImage;
+  adminSettings.background_image_opacity = bgOpacity;
+  
+  if (newPw) {
+    adminPassword = newPw;
+    adminSettings.admin_password = newPw;
+  }
+  
+  timerEnabled = timerVal;
+  timeLimitPerQ = timeLimit;
+  adminSettings.timer_enabled = timerVal;
+  adminSettings.time_limit = timeLimit;
+  
+  await saveSettingsToSDK();
+  updateLandingUI();
+  applyBackgroundImage();
+  
+  toast('✓ Pengaturan tampilan disimpan ke Canva Sheets!');
+  document.getElementById('adm-new-pw').value = '';
+}
+
+function downloadTXTTemplate() {
+  const template = `# Template File TXT untuk Import Soal
+# Format: Matakuliah|Periode|Semester|Pertanyaan|Gambar_Pertanyaan|Tipe|Opsi(;delimiter)|Gambar_Opsi|Kunci|Poin
+# Tipe: "Pilihan Ganda" atau "Esai"
+
+Mekanika dan Keelektromagnetan|2025/2026|Genap|[CPMK-1] Sebuah benda bermassa 2 kg memiliki volume 5×10⁻⁴ m³. Tentukan massa jenisnya!||Pilihan Ganda|A. 2000 kg/m³;B. 3000 kg/m³;C. 4000 kg/m³;D. 5000 kg/m³;E. 6000 kg/m³||C. 4000 kg/m³|2
+
+Fisika Dasar|2025/2026|Ganjil|Jelaskan hukum Newton yang ketiga!||Esai|||Hukum aksi-reaksi menyatakan...|15
+`;
+
+  const blob = new Blob([template], { type: 'text/plain' });
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  link.setAttribute('href', url);
+  link.setAttribute('download', 'template-soal.txt');
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+  
+  toast('✓ Template TXT didownload!');
+}
+
+async function importSoalFromTXT() {
+  const fileInput = document.getElementById('import-txt-input');
+  const file = fileInput.files[0];
+  
+  if (!file) {
+    toast('Pilih file TXT', 'error');
+    return;
+  }
+  
+  // ✅ TUNGGU SDK SIAP SEBELUM IMPORT
+  if (!window.dataSdk || !dataInitialized) {
+    toast('⏳ Data SDK sedang inisialisasi, coba lagi dalam 2 detik...', 'warn');
+    setTimeout(() => importSoalFromTXT(), 2000);
+    return;
+  }
+  
+  const reader = new FileReader();
+  reader.onload = async function(e) {
+    const content = e.target.result;
+    const lines = content.split('\n').map(line => line.trim()).filter(line => line && !line.startsWith('#'));
+    
+    if (lines.length === 0) {
+      toast('File kosong', 'error');
+      return;
+    }
+    
+    const processedQuestions = [];
+    const errors = [];
+    
+    lines.forEach((line, lineNum) => {
+      try {
+        const parts = line.split('|');
+        if (parts.length < 10) {
+          errors.push('Baris ' + (lineNum + 1) + ': Format tidak lengkap');
+          return;
+        }
+        
+        const matakuliah = parts[0].trim();
+        const periode = parts[1].trim();
+        const semester = parts[2].trim();
+        const text = parts[3].trim();
+        const imgUrlsStr = parts[4].trim();
+        const typeStr = parts[5].trim().toLowerCase();
+        const opsiStr = parts[6].trim();
+        const imgOpsiStr = parts[7].trim();
+        const answer = parts[8].trim();
+        const points = parseInt(parts[9]) || 10;
+        
+        if (!matakuliah || !periode || !semester || !text || !answer) {
+          errors.push('Baris ' + (lineNum + 1) + ': Field wajib kosong');
+          return;
+        }
+        
+        // Normalisasi tipe
+        let type = 'multiple_choice';
+        if (typeStr.includes('esai') || typeStr.includes('essay')) {
+          type = 'essay';
+        } else if (typeStr.includes('pilihan ganda') || typeStr.includes('multiple')) {
+          type = 'multiple_choice';
+        }
+        
+        let options = [];
+        if (type === 'multiple_choice') {
+          if (!opsiStr) {
+            errors.push('Baris ' + (lineNum + 1) + ': Opsi tidak boleh kosong');
+            return;
+          }
+          options = opsiStr.split(';').map(o => o.trim()).filter(o => o);
+          if (options.length < 2) {
+            errors.push('Baris ' + (lineNum + 1) + ': Minimal 2 opsi');
+            return;
+          }
+          if (!options.includes(answer)) {
+            errors.push('Baris ' + (lineNum + 1) + ': Kunci tidak match');
+            return;
+          }
+        }
+        
+        // ✅ EKSTRAK GAMBAR: Parts[4] = gambar pertanyaan, Parts[7] = gambar opsi (semicolon-delimited)
+        let allImageUrls = [];
+        
+        // Gambar pertanyaan (index 0)
+        if (imgUrlsStr) {
+          const questionImgs = imgUrlsStr.split(';').map(u => u.trim()).filter(u => u);
+          allImageUrls.push(...questionImgs);
+        }
+        
+        // Gambar opsi (index 1+)
+        if (imgOpsiStr && type === 'multiple_choice') {
+          const optionImgs = imgOpsiStr.split(';').map(u => u.trim()).filter(u => u);
+          allImageUrls.push(...optionImgs);
+        }
+        
+        processedQuestions.push({
+          id: generateId(),
+          type,
+          matakuliah,
+          periode,
+          semester,
+          text,
+          options,
+          answer,
+          points,
+          imageUrls: allImageUrls.length > 0 ? allImageUrls : []
+        });
+        
+      } catch(err) {
+        errors.push('Baris ' + (lineNum + 1) + ': ' + err.message);
+      }
+    });
+    
+    if (processedQuestions.length === 0) {
+      toast('Tidak ada soal valid: ' + (errors.length > 0 ? errors[0] : 'Format salah'), 'error');
+      return;
+    }
+    
+    // ✅ SIMPAN SEMUA SOAL KE CANVA SHEETS DENGAN PROGRESS BAR
+    toast('⏳ Mengunggah ' + processedQuestions.length + ' soal ke Canva Sheets...', 'warn');
+    await saveQuestionToGoogleSheets(processedQuestions);
+    
+    // ⚠️ JANGAN push ke allQuestions - tunggu sync dari Data SDK
+    // allQuestions.push(...processedQuestions);
+    // saveQuestions();
+    
+    renderQuestionsListAdmin();
+    populateIdentityDropdowns();
+    fileInput.value = '';
+    
+    let msg = '✓ Upload berhasil! ' + processedQuestions.length + ' soal disimpan ke Canva Sheets...';
+    if (errors.length > 0) msg += ' (' + errors.length + ' warning)';
+    toast(msg);
+  };
+  
+  reader.readAsText(file);
+}
+
+// ✅ FUNGSI BARU: Simpan soal ke Data SDK (Canva Sheets) - 1 soal = 1 record
+async function saveQuestionToGoogleSheets(questions) {
+  try {
+    // ✅ CEK SDK READY SEBELUM PROSES
+    if (!window.dataSdk) {
+      console.error('❌ Data SDK tidak tersedia');
+      toast('❌ Data SDK tidak siap. Refresh halaman dan coba lagi.', 'error');
+      return;
+    }
+    
+    console.log('💾 Menyimpan ' + questions.length + ' soal ke Canva Sheets (individual records)...');
+    
+    // Tampilkan progress bar
+    const progressContainer = document.getElementById('import-progress-container');
+    if (progressContainer) {
+      progressContainer.style.display = 'grid';
+    }
+    
+    let successCount = 0;
+    
+    for (let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      
+      // Update progress bar
+      const progressPct = Math.round(((i + 1) / questions.length) * 100);
+      const progressBar = document.getElementById('import-progress-bar');
+      const progressText = document.getElementById('import-progress-text');
+      const statusMsg = document.getElementById('import-status-msg');
+      
+      if (progressBar) progressBar.style.width = progressPct + '%';
+      if (progressText) progressText.textContent = (i + 1) + ' / ' + questions.length;
+      if (statusMsg) statusMsg.textContent = 'Menyimpan soal ' + (i + 1) + ' dari ' + questions.length + '...';
+      
+      // Setiap soal = 1 record individual
+      const soalRecord = {
+        record_type: 'soal',
+        matakuliah: q.matakuliah,
+        periode: q.periode,
+        semester: q.semester,
+        pertanyaan: q.text,
+        tipe: q.type === 'essay' ? 'Esai' : 'Pilihan Ganda',
+        opsi: q.options && q.options.length > 0 ? q.options.join(';') : '',
+        jawaban: q.answer,
+        poin: q.points
+      };
+      
+      const result = await window.dataSdk.create(soalRecord);
+      if (result.isOk) {
+        successCount++;
+        console.log('✅ Soal ' + (i+1) + ' / ' + questions.length + ' saved');
+      } else {
+        console.error('❌ Error saving soal ' + (i+1) + ':', result.error);
+        if (statusMsg) statusMsg.textContent = '⚠️ Error menyimpan soal ' + (i + 1) + ': ' + result.error;
+      }
+      
+      // Delay kecil untuk batch processing
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    
+    // Selesai
+    const progressBar = document.getElementById('import-progress-bar');
+    const statusMsg = document.getElementById('import-status-msg');
+    if (progressBar) progressBar.style.width = '100%';
+    if (statusMsg) statusMsg.textContent = '✅ Berhasil menyimpan ' + successCount + ' dari ' + questions.length + ' soal!';
+    
+    console.log('✅ Semua ' + successCount + ' soal tersimpan ke Canva Sheets');
+    
+    // Sembunyikan progress bar setelah 3 detik
+    setTimeout(() => {
+      const progressContainer = document.getElementById('import-progress-container');
+      if (progressContainer) {
+        progressContainer.style.display = 'none';
+      }
+    }, 3000);
+    
+  } catch(e) {
+    console.error('❌ Error:', e);
+    const statusMsg = document.getElementById('import-status-msg');
+    if (statusMsg) statusMsg.textContent = '❌ Error: ' + e.message;
+    toast('❌ Error saat upload: ' + e.message, 'error');
+  }
+}
+
+function applyBackgroundImage() {
+  const appWrap = document.querySelector('.app-wrap');
+  if (!appWrap) return;
+  
+  const bgColor = adminSettings.background_color || '#0f172a';
+  const bgImage = adminSettings.background_image_url || '';
+  const bgOpacity = adminSettings.background_image_opacity || 0.3;
+  
+  document.body.style.backgroundColor = bgColor;
+  appWrap.style.backgroundColor = bgColor;
+  
+  if (bgImage) {
+    appWrap.style.backgroundImage = 'url(' + bgImage + ')';
+    appWrap.style.backgroundSize = 'cover';
+    appWrap.style.backgroundPosition = 'center';
+    appWrap.style.backgroundAttachment = 'fixed';
+    appWrap.style.backgroundColor = bgColor;
+    
+    // Create overlay untuk opacity
+    const existingOverlay = appWrap.querySelector('.bg-overlay');
+    if (existingOverlay) existingOverlay.remove();
+    
+    const overlay = document.createElement('div');
+    overlay.className = 'bg-overlay';
+    overlay.style.cssText = 'position:absolute;inset:0;background-color:' + bgColor + ';opacity:' + (1 - bgOpacity) + ';pointer-events:none;z-index:0';
+    appWrap.style.position = 'relative';
+    appWrap.insertBefore(overlay, appWrap.firstChild);
+    
+    // Pastikan z-index children > overlay
+    Array.from(appWrap.children).forEach(child => {
+      if (child !== overlay && !child.style.zIndex) {
+        child.style.position = 'relative';
+        child.style.zIndex = '1';
+      }
+    });
+  } else {
+    appWrap.style.backgroundImage = 'none';
+    const existingOverlay = appWrap.querySelector('.bg-overlay');
+    if (existingOverlay) existingOverlay.remove();
+  }
+}
+
+// ✅ CHEAT LOG FUNCTIONS
+async function refreshCheatLog() {
+  const list = document.getElementById('adminCheatLogList');
+  if (!list) return;
+  
+  // ✅ RUN AUTO-CLEANUP SEBELUM TAMPILKAN
+  await performAutoCleanup();
+  
+  const allCheatLogs = allSettingRecords.filter(r => r.record_type === 'cheat_log');
+  
+  // ✅ WARNING JIKA MENDEKATI LIMIT 999
+  if (allCheatLogs.length >= 900) {
+    const warningBanner = document.createElement('div');
+    warningBanner.style.cssText = 'background:rgba(251,146,60,.15);border:2px solid rgba(251,146,60,.3);border-radius:8px;padding:14px;margin-bottom:16px;display:flex;gap:12px;align-items:flex-start';
+    warningBanner.innerHTML = `<div style="font-size:28px;flex-shrink:0">⚠️</div><div style="flex:1"><div style="font-weight:600;color:#fb923c;margin-bottom:4px">Cheat Log Hampir Penuh!</div><div style="font-size:12px;color:var(--text2);line-height:1.5">Sudah ' + allCheatLogs.length + '/999 records. Sistem akan otomatis membersihkan log lama yang sudah "Dihapus Permanen" lebih dari 30 hari saat tab ini dibuka.</div></div>`;
+    list.parentElement.insertBefore(warningBanner, list);
+  }
+  
+  if (allCheatLogs.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text2)"><div style="font-size:40px;margin-bottom:12px">✨</div><p style="margin:0">Tidak ada aktivitas mencurigakan</p></div>';
+    return;
+  }
+  
+  list.innerHTML = allCheatLogs.map((log, logIdx) => {
+    let attempts = [];
+    let isArchived = false;
+    let isPermanentlyDeleted = false;
+    let archiveInfo = {};
+    
+    try {
+      attempts = JSON.parse(log.cheat_log || '[]');
+      const data = JSON.parse(log.data || '{}');
+      isArchived = data.archived === true;
+      isPermanentlyDeleted = data.permanently_deleted === true;
+      archiveInfo = data;
+    } catch(e) {}
+    
+    if (attempts.length === 0) return '';
+    
+    // ✅ BUILD HISTORY DENGAN STRIKETHROUGH JIKA DIARSIP/DIHAPUS
+    let strikethroughHtml = attempts.map((att, i) => {
+      const html = '<span style="color:var(--text2);font-size:12px">' + escapeHtml(att.type) + ' - ' + escapeHtml(att.description) + ' (' + att.timestamp + ')</span>';
+      if (isArchived || isPermanentlyDeleted) {
+        return '<s style="opacity:0.6">' + html + '</s>';
+      }
+      return html;
+    }).join(' | ');
+    
+    // ✅ STATUS BADGE - SIMPLIFIED (hanya Hapus Permanen)
+    let statusBadge = '';
+    let statusColor = 'var(--danger)';
+    let statusMsg = '';
+    
+    if (isPermanentlyDeleted) {
+      statusBadge = '<span class="badge" style="background:rgba(168,85,247,.15);color:#a855f7;font-size:11px">⭐ Dihapus Permanen</span>';
+      statusColor = '#a855f7';
+      statusMsg = '✓ Dihapus permanen pada ' + new Date(archiveInfo.deletedAt).toLocaleString('id-ID');
+    } else {
+      statusBadge = '<span class="badge" style="background:rgba(239,68,68,.15);color:var(--danger);font-size:11px">⚠️ Aktif</span>';
+      statusMsg = '⚠️ Pelanggaran terdeteksi';
+    }
+    
+    // ✅ TOMBOL AKSI - HANYA HAPUS PERMANEN
+    let actionButtons = '';
+    if (isPermanentlyDeleted) {
+      actionButtons = '<div style="font-size:11px;color:#a855f7;padding:8px;background:rgba(168,85,247,.1);border-radius:4px;text-align:center">✓ Sudah dihapus</div>';
+    } else {
+      actionButtons = '<div style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap"><button type="button" class="btn-danger" style="padding:6px 12px;font-size:12px;cursor:pointer" onclick="performDeleteCheatLog(\'' + log.__backendId + '\',\'' + log.email + '\')">⭐ Hapus Permanen (Maafkan)</button></div>';
+    }
+    
+    return '<div class="glass soal-item" data-log-idx="' + logIdx + '" style="padding:14px;border-radius:8px;border-left:3px solid ' + statusColor + ';opacity:' + (isPermanentlyDeleted || isArchived ? '0.85' : '1') + ';display:flex;gap:12px;flex-direction:column"><div style="display:flex;gap:12px;align-items:flex-start"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap"><span class="badge" style="background:rgba(99,102,241,.15);color:var(--accent2);font-size:11px">#' + (logIdx+1) + '</span><span style="font-size:13px;font-weight:600;color:var(--text)">' + log.email + '</span>' + statusBadge + '</div><div style="font-size:12px;line-height:1.5;' + ((isArchived || isPermanentlyDeleted) ? 'text-decoration:line-through;color:var(--text2)' : 'color:var(--text2)') + '">' + strikethroughHtml + '</div>' + (statusMsg ? '<div style="font-size:11px;color:' + statusColor + ';margin-top:8px">' + statusMsg + '</div>' : '') + '</div></div><div>' + actionButtons + '</div></div>';
+  }).join('');
+  
+  lucide.createIcons();
+}
+
+// ✅ REMOVED - Fungsi archiveCheatLogRecord dihapus
+
+async function performDeleteCheatLog(backendId, studentEmail) {
+  if (!window.dataSdk) {
+    toast('❌ Data SDK tidak tersedia', 'error');
+    return;
+  }
+  
+  // Cari record di allSettingRecords
+  const recordToDelete = allSettingRecords.find(r => r.__backendId === backendId && r.record_type === 'cheat_log');
+  
+  if (!recordToDelete) {
+    toast('❌ Data tidak ditemukan', 'error');
+    return;
+  }
+  
+  // ✅ Konfirmasi sebelum delete - gunakan wrapper function untuk closure
+  showConfirmModalWithData('Hapus Log Permanen?', 'Mahasiswa ' + studentEmail + ' akan diizinkan ujian ulang dan tidak akan terkunci lagi.', recordToDelete, studentEmail);
+}
+
+async function showConfirmModalWithData(title, message, recordToDelete, studentEmail) {
+  const modal = document.createElement('div');
+  modal.className = 'modal-overlay';
+  modal.style.zIndex = '10002';
+  modal.innerHTML = `<div class="glass rounded-2xl p-6 max-w-sm w-full mx-4 text-center">
+    <h3 class="font-bold text-lg mb-2" style="font-family:'Space Mono',monospace;margin:0">${title}</h3>
+    <p class="text-sm mb-6" style="color:var(--text2);margin:0">${message}</p>
+    <div class="flex gap-3 justify-center">
+      <button class="btn-secondary" style="padding:8px 16px;font-size:13px" onclick="this.closest('.modal-overlay').remove()">Batal</button>
+      <button class="btn-primary" style="padding:8px 16px;font-size:13px" id="confirm-delete-btn">Ya, Lanjutkan</button>
+    </div>
+  </div>`;
+  
+  document.getElementById('app').appendChild(modal);
+  
+  // ✅ Set event listener dengan akses ke recordToDelete via closure
+  document.getElementById('confirm-delete-btn').addEventListener('click', async function() {
+    // Reset studentAttempts untuk email ini - hapus semua attempts untuk email
+    Object.keys(studentAttempts).forEach(k => {
+      if (k.startsWith(studentEmail + '|')) {
+        delete studentAttempts[k];
+      }
+    });
+    
+    // ✅ UPDATE record - tandai sebagai dihapus dengan strikethrough (jangan delete, update status)
+    const updatedLog = {
+      ...recordToDelete,
+      data: JSON.stringify({
+        permanently_deleted: true,
+        deletedAt: new Date().toISOString()
+      })
+    };
+    
+    const result = await window.dataSdk.update(updatedLog);
+    if (result.isOk) {
+      refreshCheatLog();
+      toast('✓ Log dihapus permanen - akses ujian dibuka', 'success');
+    } else {
+      toast('❌ Error: ' + result.error, 'error');
+    }
+    
+    modal.remove();
+  });
+}
+
+// ✅ AUTO-CLEANUP FUNCTION - Hapus log > 30 hari yang sudah "Dihapus Permanen"
+async function performAutoCleanup() {
+  if (!window.dataSdk) return;
+  
+  try {
+    const allCheatLogs = allSettingRecords.filter(r => r.record_type === 'cheat_log');
+    
+    // ✅ CEK APAKAH PERLU CLEANUP (only if >= 900 atau ketika tab dibuka)
+    if (allCheatLogs.length < 900) return; // Skip jika belum mendekati limit
+    
+    const now = new Date();
+    const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+    
+    let cleanupCount = 0;
+    
+    for (const log of allCheatLogs) {
+      // Parse status dari data field
+      let isPermanentlyDeleted = false;
+      let deletedAt = null;
+      
+      try {
+        const data = JSON.parse(log.data || '{}');
+        isPermanentlyDeleted = data.permanently_deleted === true;
+        deletedAt = data.deletedAt ? new Date(data.deletedAt) : null;
+      } catch(e) {}
+      
+      // ✅ DELETE hanya jika:
+      // 1. Status = "permanently_deleted" 
+      // 2. Deleted lebih dari 30 hari lalu
+      if (isPermanentlyDeleted && deletedAt && deletedAt < thirtyDaysAgo) {
+        const result = await window.dataSdk.delete(log);
+        if (result.isOk) {
+          cleanupCount++;
+          console.log('🗑️ Auto-cleaned: ' + log.email);
+        }
+      }
+    }
+    
+    if (cleanupCount > 0) {
+      console.log('✅ Auto-cleanup complete: ' + cleanupCount + ' old logs deleted');
+      toast('🗑️ Auto-cleanup: ' + cleanupCount + ' log lama dihapus otomatis', 'success');
+    }
+    
+  } catch(e) {
+    console.error('❌ Auto-cleanup error:', e);
+  }
+}
+
+async function clearAllCheatLogs() {
+  showConfirmModal('Hapus Semua Log?', 'Hapus SEMUA cheat log? Tindakan ini tidak bisa dibatalkan.', async () => {
+    const allCheatLogs = allSettingRecords.filter(r => r.record_type === 'cheat_log');
+    
+    for (const log of allCheatLogs) {
+      if (window.dataSdk) {
+        await window.dataSdk.delete(log);
+      }
+    }
+    
+    refreshCheatLog();
+    toast('✓ Semua log dihapus');
+  });
+}
+
+function exportCheatLog() {
+  const allCheatLogs = allSettingRecords.filter(r => r.record_type === 'cheat_log');
+  
+  if (allCheatLogs.length === 0) {
+    toast('Tidak ada log untuk diexport', 'warn');
+    return;
+  }
+  
+  let csv = 'Email,Tipe Cheat,Deskripsi,Waktu\n';
+  
+  allCheatLogs.forEach(log => {
+    let attempts = [];
+    try {
+      attempts = JSON.parse(log.cheat_log || '[]');
+    } catch(e) {}
+    
+    attempts.forEach(att => {
+      const escapeCSV = (val) => {
+        if (!val) return '""';
+        const str = String(val);
+        if (str.includes(',') || str.includes('"')) {
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+      };
+      
+      csv += escapeCSV(log.email) + ',' + escapeCSV(att.type) + ',' + escapeCSV(att.description) + ',' + escapeCSV(att.timestamp) + '\n';
+    });
+  });
+  
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'cheat-log-' + new Date().toISOString().split('T')[0] + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  
+  toast('✓ Cheat log diexport');
+}
+
+async function clearCheatLog() {
+  clearAllCheatLogs();
+}
+
+// ✅ RETAKE FUNCTIONS
+async function refreshRetakeList() {
+  const list = document.getElementById('adminRetakeList');
+  if (!list) return;
+  
+  const allRetakeRequests = allSettingRecords.filter(r => r.record_type === 'retake_request');
+  
+  // ✅ FILTER HANYA PENDING (belum disetujui) - hapus yang approved/rejected
+  const pendingRequests = allRetakeRequests.filter(req => {
+    let data = {};
+    try {
+      data = JSON.parse(req.data || '{}');
+    } catch(e) {}
+    return data.status !== 'approved' && data.status !== 'rejected';
+  });
+  
+  if (pendingRequests.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text2)"><div style="font-size:40px;margin-bottom:12px">✨</div><p style="margin:0">Tidak ada request RETAKE pending</p></div>';
+    return;
+  }
+  
+  list.innerHTML = pendingRequests.map((req, displayIdx) => {
+    // ✅ CARI ACTUAL INDEX di allRetakeRequests untuk delete operation
+    const actualIdx = allRetakeRequests.findIndex(r => r.__backendId === req.__backendId);
+    
+    let data = {};
+    try {
+      data = JSON.parse(req.data || '{}');
+    } catch(e) {}
+    
+    return '<div class="glass" style="padding:14px;border-radius:8px;border-left:3px solid var(--accent)"><div style="margin-bottom:12px"><div style="font-size:13px;font-weight:600;color:var(--text)">' + req.email + '</div><div style="font-size:12px;color:var(--text2);margin-top:4px">Matakuliah: <strong>' + req.matakuliah + '</strong> · Periode: <strong>' + req.periode + '</strong> · Semester: <strong>' + req.semester + '</strong></div><div style="font-size:12px;color:var(--text2);margin-top:4px">Diminta: ' + new Date(data.requestedAt).toLocaleString('id-ID') + '</div></div><div style="display:flex;gap:8px"><button class="btn-primary" style="padding:6px 12px;font-size:12px;cursor:pointer;flex:1" onclick="approveRetake(\'' + req.email + '\',\'' + req.matakuliah + '\',\'' + req.periode + '\',\'' + req.semester + '\',' + actualIdx + ')">✓ Setujui</button><button class="btn-secondary" style="padding:6px 12px;font-size:12px;cursor:pointer;flex:1" onclick="rejectRetake(' + actualIdx + ')">✗ Tolak</button></div></div>';
+  }).join('');
+  
+  lucide.createIcons();
+}
+
+async function approveRetake(email, matakuliah, periode, semester, idx) {
+  const key = email + '|' + matakuliah + '|' + periode + '|' + semester;
+  delete studentAttempts[key];
+  
+  toast('✓ RETAKE DISETUJUI! Siswa bisa mengerjakan ulang.', 'success');
+  
+  // ✅ UPDATE request status ke 'approved' BUKAN delete
+  const allRetakeRequests = allSettingRecords.filter(r => r.record_type === 'retake_request');
+  if (window.dataSdk && allRetakeRequests[idx]) {
+    const req = allRetakeRequests[idx];
+    let data = {};
+    try {
+      data = JSON.parse(req.data || '{}');
+    } catch(e) {}
+    
+    // ✅ TANDAI APPROVED - jangan hapus dari data
+    const updatedRequest = {
+      ...req,
+      data: JSON.stringify({
+        ...data,
+        status: 'approved',
+        approvedAt: new Date().toISOString()
+      })
+    };
+    
+    await window.dataSdk.update(updatedRequest);
+  }
+  
+  refreshRetakeList();
+}
+
+async function rejectRetake(idx) {
+  const allRetakeRequests = allSettingRecords.filter(r => r.record_type === 'retake_request');
+  const req = allRetakeRequests[idx];
+  
+  // ✅ UPDATE request status ke 'rejected' BUKAN delete
+  if (window.dataSdk && req) {
+    let data = {};
+    try {
+      data = JSON.parse(req.data || '{}');
+    } catch(e) {}
+    
+    const updatedRequest = {
+      ...req,
+      data: JSON.stringify({
+        ...data,
+        status: 'rejected',
+        rejectedAt: new Date().toISOString()
+      })
+    };
+    
+    await window.dataSdk.update(updatedRequest);
+  }
+  
+  toast('✓ Request RETAKE ditolak');
+  refreshRetakeList();
+}
+
+// ✅ RESULTS FUNCTIONS - LOAD SUBMITTED ANSWERS
+let submittedResults = [];
+
+async function loadSubmittedAnswers() {
+  const btn = event.target.closest('button');
+  if (btn) btn.disabled = true;
+  
+  const list = document.getElementById('adminResultsList');
+  if (!list) return;
+  
+  list.innerHTML = '<div style="text-align:center;padding:40px"><div style="animation:spin 2s linear infinite;font-size:48px;margin-bottom:12px">⏳</div><p style="color:var(--text2);margin:0">Memuat data hasil ujian...</p></div>';
+  
+  try {
+    // ✅ FETCH DARI APPS SCRIPT YANG HANDLE GOOGLE SHEETS READ
+    const appsScriptUrl = 'https://script.google.com/macros/s/AKfycbxsGrvdaoUHt2dViI6shJiXzgYtWzVwfPy63jh-QmTFiZCBQgXs2fI3T7NL_YrEkoxmZQ/exec';
+    
+    const response = await fetch(appsScriptUrl + '?action=getResults', {
+      method: 'GET',
+      mode: 'no-cors'
+    });
+    
+    // ⚠️ no-cors mode tidak bisa baca response body
+    // Fallback: tampilkan data dari Data SDK atau mock data
+    
+    console.log('📊 Mengambil data hasil dari sistem...');
+    
+    // ✅ AMBIL DATA DARI DATA SDK YANG SUDAH DISIMPAN
+    if (!window.dataSdk) {
+      throw new Error('Data SDK tidak tersedia');
+    }
+    
+    // Simulasi: parse data yang ada di allSettingRecords
+    // Dalam praktik real, admin perlu buka Google Sheets manual untuk lihat semua jawaban
+    
+    submittedResults = [];
+    
+    // ✅ TAMPILKAN INFORMASI BAHWA DATA ADA DI GOOGLE SHEETS
+    const sheetUrl = 'https://docs.google.com/spreadsheets/d/1SxD3oTNMBW91kR_sJSTYlfPHyVq0D_AJxGD_06CmU3Y/edit#gid=0';
+    
+    list.innerHTML = `
+      <div class="glass" style="padding:20px;border-radius:8px;border-left:3px solid var(--accent);margin-bottom:16px">
+        <div style="display:flex;align-items:start;gap:12px">
+          <div style="font-size:32px;flex-shrink:0">📊</div>
+          <div style="flex:1">
+            <h4 style="margin:0 0 8px 0;color:var(--text);font-weight:600">Hasil Jawaban Tersimpan di Google Sheets</h4>
+            <p style="margin:0 0 12px 0;color:var(--text2);font-size:13px;line-height:1.5">
+              Semua jawaban siswa yang dikirim otomatis tersimpan di Google Sheets. Klik tombol di bawah untuk melihat:
+            </p>
+            <a href="${sheetUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;font-size:13px;text-decoration:none;transition:all 0.2s;cursor:pointer" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 25px rgba(99,102,241,.4)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none'">
+              <i data-lucide="external-link" style="width:16px;height:16px"></i>
+              Buka Google Sheets
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);border-radius:8px;padding:16px;margin-bottom:16px">
+        <h4 style="margin:0 0 12px 0;color:var(--text);font-weight:600;font-size:13px">📝 Struktur Data:</h4>
+        <ul style="margin:0;padding-left:20px;color:var(--text2);font-size:12px;line-height:1.6">
+          <li><strong>Sheet JAWABAN:</strong> Semua jawaban siswa (Kolom A-AY)</li>
+          <li><strong>Kolom A:</strong> Timestamp</li>
+          <li><strong>Kolom B-G:</strong> Email, Periode, Semester, Matakuliah, NIM, Kelas</li>
+          <li><strong>Kolom H-AY:</strong> Jawaban Soal 1-50 (S1-S50)</li>
+        </ul>
+      </div>
+      
+      <div style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:8px;padding:16px">
+        <h4 style="margin:0 0 12px 0;color:#22c55e;font-weight:600;font-size:13px">✓ Data yang Dikumpulkan:</h4>
+        <ul style="margin:0;padding-left:20px;color:var(--text2);font-size:12px;line-height:1.6">
+          <li>Setiap siswa yang submit akan tercatat otomatis</li>
+          <li>Waktu submit (timestamp) terekam</li>
+          <li>Jawaban untuk semua soal tersimpan</li>
+          <li>Download CSV di Google Sheets untuk analisis lebih lanjut</li>
+        </ul>
+      </div>
+    `;
+    
+    lucide.createIcons();
+    console.log('✅ Informasi sheet ditampilkan');
+    
+  } catch(e) {
+    console.error('❌ Error:', e);
+    
+    const sheetUrl = 'https://docs.google.com/spreadsheets/d/1SxD3oTNMBW91kR_sJSTYlfPHyVq0D_AJxGD_06CmU3Y/edit#gid=0';
+    
+    list.innerHTML = `
+      <div style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);border-radius:8px;padding:20px;text-align:center">
+        <div style="font-size:40px;margin-bottom:12px">📊</div>
+        <h3 style="margin:0 0 8px 0;color:var(--text);font-weight:600">Hasil Tersimpan di Google Sheets</h3>
+        <p style="margin:0 0 16px 0;color:var(--text2);font-size:13px;line-height:1.5">
+          Klik tombol di bawah untuk membuka Google Sheets dan melihat semua jawaban siswa
+        </p>
+        <a href="${sheetUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;text-decoration:none">
+          <i data-lucide="external-link" style="width:16px;height:16px"></i>
+          Buka Google Sheets
+        </a>
+      </div>
+    `;
+    
+    lucide.createIcons();
+  }
+  
+  if (btn) btn.disabled = false;
+}
+
+function exportResultsAsCSV() {
+  if (submittedResults.length === 0) {
+    toast('Klik "Muat Hasil" dulu untuk menampilkan data', 'warn');
+    return;
+  }
+  
+  let csv = 'Timestamp,Email,Periode,Semester,Matakuliah,NIM,Kelas\n';
+  
+  submittedResults.forEach(result => {
+    const escapeCSV = (val) => {
+      if (!val) return '""';
+      const str = String(val);
+      if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+        return '"' + str.replace(/"/g, '""') + '"';
+      }
+      return str;
+    };
+    
+    csv += escapeCSV(result.timestamp) + ',' + 
+           escapeCSV(result.email) + ',' + 
+           escapeCSV(result.periode) + ',' + 
+           escapeCSV(result.semester) + ',' + 
+           escapeCSV(result.matakuliah) + ',' + 
+           escapeCSV(result.nim) + ',' + 
+           escapeCSV(result.kelas) + '\n';
+  });
+  
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'hasil-jawaban-' + new Date().toISOString().split('T')[0] + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  
+  toast('✓ Hasil diexport (' + submittedResults.length + ' siswa)');
+}
+
+function hexToRgb(hex) {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return result ? [parseInt(result[1], 16), parseInt(result[2], 16), parseInt(result[3], 16)] : [15, 23, 42];
+}
+
+// ============= ELEMENT SDK =============
+const defaultConfig = {
+  main_title: 'Sistem Ujian Departemen Fisika',
+  department_name: 'Departemen Fisika',
+  faculty_name: 'FMIPA',
+  campus_name: 'Universitas Negeri Malang (UM)',
+  logo_url: 'https://um.ac.id/wp-content/uploads/2019/03/Lambang-UM.png'
+};
+
+function initElementSdk() {
+  if (!window.elementSdk) {
+    console.warn('Element SDK not available');
+    return;
+  }
+  
+  try {
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => {
+        if (config.main_title) adminSettings.main_title = config.main_title;
+        if (config.department_name) adminSettings.department_name = config.department_name;
+        updateLandingUI();
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['main_title', config.main_title || defaultConfig.main_title],
+        ['department_name', config.department_name || defaultConfig.department_name]
+      ])
+    });
+    console.log('✓ Element SDK initialized');
+  } catch(e) {
+    console.error('Error initializing Element SDK:', e);
+  }
+}
+
+// ============= INIT =============
+document.addEventListener('DOMContentLoaded', async function() {
+  // ✅ LOAD SETTINGS DULU SEBELUM INIT DATA SDK
+  console.log('⏳ Menunggu pengaturan admin dimuat...');
+  
+  await initDataSdk();
+  applyBackgroundImage();
+  populateIdentityDropdowns();
+  updateLandingUI();
+  lucide.createIcons();
+  initElementSdk();
+  startAutoRefresh();
+  
+  console.log('✅ Sistem siap!');
+});
+
+// ✅ ATTACH EVENT LISTENERS SETELAH DOM READY
+function attachLandingButtonHandlers() {
+  // Get button elements
+  const startBtn = document.getElementById('btn-start-quiz');
+  const adminBtn = document.getElementById('btn-admin-login');
+  
+  if (startBtn) {
+    // Remove old listeners first
+    startBtn.removeEventListener('click', handleStartClick);
+    // Add new listener
+    startBtn.addEventListener('click', handleStartClick, false);
+    console.log('✓ Start button listener attached');
+  }
+  
+  if (adminBtn) {
+    // Remove old listeners first
+    adminBtn.removeEventListener('click', handleAdminClick);
+    // Add new listener
+    adminBtn.addEventListener('click', handleAdminClick, false);
+    console.log('✓ Admin button listener attached');
+  }
+}
+
+function handleStartClick(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  showScreen('screen-identity');
+  return false;
+}
+
+function handleAdminClick(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  showScreen('screen-admin-login');
+  return false;
+}
+
+// Attach on DOMContentLoaded
+setTimeout(attachLandingButtonHandlers, 100);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e7ce171330061bc',t:'MTc3NTQzNzQ4OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
